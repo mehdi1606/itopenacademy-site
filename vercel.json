@@ -4,7 +4,7 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/trouver-mon-etage/",
+      "source": "/trouver-mon-etage{/}?",
       "destination": "/orientation/",
       "permanent": true
     }
