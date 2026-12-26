@@ -1,0 +1,188 @@
+{
+  "_note": "Textes communs du site : questions fréquentes, étapes, horaires possibles et test métier.",
+  "quiz": {
+    "questions": [
+      {
+        "q": "Une application plante. Votre premier réflexe ?",
+        "r": [
+          {
+            "t": "Je cherche la panne, étape par étape",
+            "p": "it"
+          },
+          {
+            "t": "Je préviens les clients avec un message clair",
+            "p": "media"
+          },
+          {
+            "t": "Je regarde quand et combien de fois c’est arrivé",
+            "p": "data"
+          },
+          {
+            "t": "J’imagine une version qui ne plante pas",
+            "p": "dev"
+          }
+        ]
+      },
+      {
+        "q": "Au bureau, on vient vous voir pour…",
+        "r": [
+          {
+            "t": "Un tableau que personne n’arrive à lire",
+            "p": "data"
+          },
+          {
+            "t": "Un outil qui n’existe pas encore",
+            "p": "dev"
+          },
+          {
+            "t": "Un ordinateur ou une imprimante en panne",
+            "p": "it"
+          },
+          {
+            "t": "Un texte ou une image qui donne envie",
+            "p": "media"
+          }
+        ]
+      },
+      {
+        "q": "Un café de Tanger vous demande un coup de main. Vous proposez…",
+        "r": [
+          {
+            "t": "Des vidéos courtes et une publicité bien ciblée",
+            "p": "media"
+          },
+          {
+            "t": "Un Wi-Fi qui tient, même le samedi soir",
+            "p": "it"
+          },
+          {
+            "t": "Un site pour réserver sa table",
+            "p": "dev"
+          },
+          {
+            "t": "De regarder ce qui se vend, et à quelle heure",
+            "p": "data"
+          }
+        ]
+      },
+      {
+        "q": "Qu’est-ce qui vous agace le plus ?",
+        "r": [
+          {
+            "t": "Refaire à la main ce qu’un programme ferait seul",
+            "p": "dev"
+          },
+          {
+            "t": "Une décision prise « au feeling »",
+            "p": "data"
+          },
+          {
+            "t": "Une bonne idée que personne n’a vue",
+            "p": "media"
+          },
+          {
+            "t": "« Ça ne marche pas », sans autre précision",
+            "p": "it"
+          }
+        ]
+      },
+      {
+        "q": "Ce qui vous rend fier à la fin de la semaine ?",
+        "r": [
+          {
+            "t": "Tout fonctionne et personne n’a rien remarqué",
+            "p": "it"
+          },
+          {
+            "t": "Ce que j’ai construit fonctionne enfin",
+            "p": "dev"
+          },
+          {
+            "t": "J’ai compris ce que cachaient les chiffres",
+            "p": "data"
+          },
+          {
+            "t": "Les gens regardent, commentent et achètent",
+            "p": "media"
+          }
+        ]
+      }
+    ],
+    "results": {
+      "dev": {
+        "titre": "Développeur Full Stack",
+        "txt": "Vous aimez construire et comprendre comment ça marche. Ce parcours va de la première page web à une application complète."
+      },
+      "media": {
+        "titre": "Media Buyer & Créateur de contenu",
+        "txt": "Vous savez ce qui attire le regard. Ce parcours vous apprend à créer un contenu, à le diffuser et à mesurer ses résultats."
+      },
+      "data": {
+        "titre": "Data Analyst & IA",
+        "txt": "Vous aimez vérifier avant de décider. Ce parcours vous apprend à trouver les réponses dans les données et à les montrer clairement."
+      },
+      "it": {
+        "titre": "Technicien IT & ServiceNow",
+        "txt": "Vous restez calme quand tout s’arrête. Ce parcours vous apprend les systèmes, les réseaux et le suivi des demandes."
+      }
+    }
+  },
+  "etapes": [
+    {
+      "t": "Écrivez-nous",
+      "d": "Un message WhatsApp avec votre besoin suffit."
+    },
+    {
+      "t": "On règle les détails",
+      "d": "Le centre vous confirme le programme, le groupe, le planning et le prix."
+    },
+    {
+      "t": "Vous pratiquez",
+      "d": "En petit groupe, dès le début. Vous repartez avec une attestation."
+    }
+  ],
+  "formats": [
+    {
+      "t": "En journée",
+      "d": "Au centre, en petit groupe."
+    },
+    {
+      "t": "En soirée",
+      "d": "Après le travail."
+    },
+    {
+      "t": "Le week-end",
+      "d": "Sans toucher à votre semaine."
+    },
+    {
+      "t": "En entreprise",
+      "d": "Dans vos locaux, avec un programme adapté."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Combien coûte une formation ?",
+      "a": "Le prix dépend de la formation et du format. Certains prix de départ sont affichés sur le site. Pour les autres, le centre vous répond sur WhatsApp, avant toute inscription."
+    },
+    {
+      "q": "Quand commence la prochaine session ?",
+      "a": "Le planning dépend des groupes. Dites-nous quelle formation vous intéresse et quand vous êtes libre : le centre vous confirme les dates."
+    },
+    {
+      "q": "Je travaille déjà. Est-ce possible ?",
+      "a": "Oui. Des sessions existent en journée, en soirée et le week-end."
+    },
+    {
+      "q": "Je ne connais pas mon niveau. Par où commencer ?",
+      "a": "Répondez aux questions de la page Orientation, ou racontez-nous ce que vous savez déjà faire. Nous vous indiquons un point de départ."
+    },
+    {
+      "q": "Qu’est-ce que j’obtiens à la fin ?",
+      "a": "Une attestation de formation IT Open Academy. Chaque parcours se termine aussi par un projet à montrer. Certaines formations préparent à une certification : l’examen se passe auprès de l’organisme officiel."
+    },
+    {
+      "q": "Pouvez-vous former mon équipe sur place ?",
+      "a": "Oui, dans vos locaux ou au centre, avec un programme adapté à vos besoins."
+    }
+  ]
+}

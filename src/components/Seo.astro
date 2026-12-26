@@ -1,0 +1,105 @@
+---
+// Titre, description, adresse canonique, Open Graph et données structurées.
+// Les données structurées ne contiennent que des faits confirmés (PROMPT.md section 2).
+import { P } from '../lib/textes.ts';
+import { SITE } from '../lib/site.ts';
+import type { Miette } from '../lib/miettes.ts';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  miettes?: Miette[];
+  jsonLd?: Record<string, unknown>[];
+}
+const {
+  title,
+  description = P.meta.accueil.description,
+  image = SITE.ogImage,
+  type = 'website',
+  noindex = false,
+  miettes = [],
+  jsonLd = [],
+} = Astro.props;
+
+const absolu = (chemin: string) => new URL(chemin, SITE.url).href;
+const canonique = absolu(Astro.url.pathname);
+// Les titres de data/textes-pages.json portent déjà le nom du centre.
+const titreComplet = title.includes(SITE.nom) ? title : `${title} | ${SITE.nom}`;
+
+const organisation = {
+  '@context': 'https://schema.org',
+  '@type': 'EducationalOrganization',
+  '@id': `${absolu('/')}#organisation`,
+  name: SITE.nom,
+  url: absolu('/'),
+  logo: absolu('/logo.svg'),
+  image: absolu(SITE.ogImage),
+  email: SITE.email,
+  telephone: SITE.telephone.affiche,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${SITE.adresse.immeuble}, ${SITE.adresse.rue}, ${SITE.adresse.etage}`,
+    addressLocality: SITE.ville,
+    addressCountry: SITE.pays,
+  },
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      telephone: SITE.whatsapp.affiche,
+      url: `https://wa.me/${SITE.whatsapp.numero}`,
+      availableLanguage: 'fr',
+    },
+  ],
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: SITE.horaires.jours,
+      opens: SITE.horaires.ouvre,
+      closes: SITE.horaires.ferme,
+    },
+  ],
+  sameAs: [SITE.instagram.url],
+};
+
+const fil =
+  miettes.length > 1
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: miettes.map((m, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: m.label,
+            item: absolu(m.href && i !== miettes.length - 1 ? m.href : Astro.url.pathname),
+          })),
+        },
+      ]
+    : [];
+
+// « < » échappé : un texte de données ne peut pas fermer la balise script.
+const blocs = [organisation, ...fil, ...jsonLd].map((b) =>
+  JSON.stringify(b).replace(/</g, '\\u003c'),
+);
+---
+
+<title>{titreComplet}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonique} />
+{noindex && <meta name="robots" content="noindex" />}
+<meta property="og:site_name" content={SITE.nom} />
+<meta property="og:locale" content="fr_FR" />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={titreComplet} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonique} />
+<meta property="og:image" content={absolu(image)} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${SITE.nom}, centre de formation à ${SITE.ville}`} />
+<meta name="twitter:card" content="summary_large_image" />
+{blocs.map((b) => <script type="application/ld+json" is:inline set:html={b} />)}

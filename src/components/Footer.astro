@@ -1,0 +1,217 @@
+---
+// Bandeau « Parlons-en », puis pied de page.
+import { Image } from 'astro:assets';
+import gt2s from '../assets/partenaires/gt2s.webp';
+import Icone from './Icone.astro';
+import IconeWhatsApp from './IconeWhatsApp.astro';
+import Logo from './Logo.astro';
+import { CARTE, PAGES } from '../lib/liens.ts';
+import { whatsappLink } from '../lib/format.ts';
+import { SITE } from '../lib/site.ts';
+import { P } from '../lib/textes.ts';
+
+interface Props {
+  waMessage: string;
+  sansAppel?: boolean;
+}
+const { waMessage, sansAppel } = Astro.props;
+const colonnes = [
+  {
+    t: 'Se former',
+    l: [
+      ['Toutes les formations', PAGES.formations],
+      ['Parcours métiers', PAGES.parcours],
+      ['Formations courtes et packs', PAGES.packs],
+      ['Langues', PAGES.langues],
+      ['Kids Club', PAGES.kids],
+    ],
+  },
+  {
+    t: 'Le centre',
+    l: [
+      ['Entreprises', PAGES.entreprises],
+      ['Certifications', PAGES.certifications],
+      ['Trouver ma formation', PAGES.orientation],
+      ['Venir au centre', PAGES.centre],
+      ['Contact', PAGES.contact],
+    ],
+  },
+];
+---
+
+{
+  !sansAppel && (
+    <section class="appel" aria-labelledby="appel-t">
+      <div class="boite appel__rang">
+        <div class="pile">
+          <h2 id="appel-t">Parlons de votre projet.</h2>
+          <p>Dites-nous ce que vous voulez apprendre. Le centre vous répond avec un programme, un planning et un prix.</p>
+        </div>
+        <div class="rang">
+          <a class="bouton bouton--nuit bouton--large" href={whatsappLink(waMessage)} target="_blank" rel="noopener">
+            <IconeWhatsApp /> Écrire sur WhatsApp
+          </a>
+          <a class="bouton bouton--vide bouton--large" href={`tel:${SITE.telephone.tel}`}>
+            <Icone nom="phone" taille={20} /> {SITE.telephone.affiche}
+          </a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<footer class="pied nuit">
+  <div class="boite pied__grille">
+    <div class="pied__centre">
+      <p class="pied__marque"><span><Logo /></span>IT Open Academy</p>
+      <address>
+        <a href={CARTE} target="_blank" rel="noopener">{P.site.adresse}</a>
+        <span>{P.site.horaires}</span>
+        <a href={`tel:${SITE.telephone.tel}`}>{SITE.telephone.affiche}</a>
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <a href={SITE.instagram.url} target="_blank" rel="noopener">Instagram : {SITE.instagram.nom}</a>
+      </address>
+    </div>
+    {
+      colonnes.map((c) => (
+        <nav aria-label={c.t}>
+          <h2>{c.t}</h2>
+          <ul>
+            {c.l.map(([t, href]) => (
+              <li>
+                <a href={href}>{t}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))
+    }
+    <div class="pied__partenaire">
+      <h2>Notre partenaire</h2>
+      <span><Image src={gt2s} alt={P.site.partenaire_alt} width={320} loading="lazy" /></span>
+    </div>
+  </div>
+  <div class="boite pied__bas petit">
+    <p>IT Open Academy, centre de formation à Tanger</p>
+    <a href={PAGES.mentions}>Mentions légales</a>
+    <a href={PAGES.confidentialite}>Confidentialité</a>
+  </div>
+</footer>
+
+<style>
+  .appel {
+    padding-block: clamp(3rem, 2rem + 4vw, 5.5rem);
+    background: var(--orange);
+  }
+  .appel__rang {
+    display: grid;
+    gap: var(--e6);
+    align-items: center;
+  }
+  .appel p {
+    max-width: 46ch;
+    font-size: var(--t-chapo);
+    font-weight: 500;
+  }
+  .appel :global(:focus-visible) {
+    outline-color: var(--nuit);
+  }
+  @media (min-width: 64rem) {
+    .appel__rang {
+      grid-template-columns: 1fr auto;
+    }
+  }
+  .pied {
+    padding-block: var(--e8) var(--e6);
+  }
+  .pied__grille {
+    display: grid;
+    gap: var(--e7) var(--e6);
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pied__centre,
+  .pied__partenaire {
+    grid-column: 1 / -1;
+  }
+  .pied__marque {
+    display: flex;
+    align-items: center;
+    gap: var(--e3);
+    margin-bottom: var(--e4);
+    font: 700 1.25rem/1 var(--titre);
+  }
+  /* Le bleu nuit du logo a besoin d'un fond clair. */
+  .pied__marque span {
+    padding: var(--e2);
+    background: var(--blanc);
+    border-radius: 8px;
+  }
+  .pied__marque :global(.logo-io) {
+    width: 2rem;
+    height: auto;
+  }
+  address {
+    display: grid;
+    justify-items: start;
+    max-width: 24rem;
+    font-style: normal;
+    line-height: 1.45;
+    color: var(--doux-nuit);
+  }
+  address > * {
+    padding-block: 0.5625rem;
+  }
+  .pied h2 {
+    margin-bottom: var(--e3);
+    font: 700 1rem/1.3 var(--titre);
+    letter-spacing: 0;
+  }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    line-height: 1.3;
+    color: var(--doux-nuit);
+  }
+  .pied a {
+    text-decoration: none;
+  }
+  .pied a:hover {
+    color: var(--blanc);
+    text-decoration: underline;
+    text-decoration-color: var(--orange);
+    text-underline-offset: 0.3em;
+  }
+  .pied__partenaire span {
+    display: inline-block;
+    padding: var(--e3) var(--e4);
+    background: var(--blanc);
+    border-radius: var(--r);
+  }
+  .pied__partenaire :global(img) {
+    width: 9.5rem;
+  }
+  .pied__bas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e1) var(--e5);
+    margin-top: var(--e7);
+    color: var(--doux-nuit);
+  }
+  .pied__bas p {
+    margin-right: auto;
+  }
+  .pied__bas a {
+    padding-block: var(--e3);
+  }
+  @media (min-width: 64rem) {
+    .pied__grille {
+      grid-template-columns: 1.5fr 1fr 1fr auto;
+    }
+    .pied__centre,
+    .pied__partenaire {
+      grid-column: auto;
+    }
+  }
+</style>

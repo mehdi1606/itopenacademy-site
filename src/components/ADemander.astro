@@ -1,0 +1,53 @@
+---
+// Pages sans fiche détaillée (Langues, Kids Club) : les bonnes questions à poser au centre.
+import Icone from './Icone.astro';
+
+interface Props {
+  titre: string;
+  questions: string[];
+}
+const { titre, questions } = Astro.props;
+---
+
+<section class="section brume" aria-labelledby="t-dem">
+  <div class="boite dem">
+    <div class="pile">
+      <h2 id="t-dem">{titre}</h2>
+      <p class="chapo">Le programme détaillé n’est pas encore sur le site. Demandez-nous :</p>
+      <slot />
+    </div>
+    <ul>
+      {
+        questions.map((q) => (
+          <li>
+            <Icone nom="check" taille={22} />
+            {q}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .dem {
+    display: grid;
+    gap: var(--e6) var(--e8);
+  }
+  li {
+    display: flex;
+    gap: var(--e4);
+    padding-block: var(--e4);
+    font: 600 1.0625rem/1.4 var(--titre);
+    border-bottom: 1px solid var(--ligne);
+  }
+  li :global(svg) {
+    flex: none;
+    color: #c4560f;
+  }
+  @media (min-width: 64rem) {
+    .dem {
+      grid-template-columns: 1fr 1.2fr;
+    }
+  }
+</style>

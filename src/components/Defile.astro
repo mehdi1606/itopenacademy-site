@@ -1,0 +1,144 @@
+---
+// Logos des outils vus en cours : deux bandes qui défilent seules, en sens contraires.
+// Mouvement continu, donc un bouton pause (WCAG 2.2, critère 2.2.2). La bande s'arrête aussi sous la souris
+// et hors de l'écran. Sans JavaScript ou avec « réduire les animations » : une grille fixe.
+import Icone from './Icone.astro';
+import { LOGOS } from '../lib/icones.ts';
+import { P } from '../lib/textes.ts';
+
+const BANDES = [
+  ['Python', 'JavaScript', 'React', 'Node.js', 'Laravel', 'Flutter', 'WordPress', 'Figma', 'Shopify', 'Google Ads', 'n8n', 'HubSpot', 'Odoo', 'Arduino'],
+  ['Ubuntu', 'Kali Linux', 'Wireshark', 'GitHub', 'HTML5', 'Django', 'MongoDB', 'TensorFlow', 'Jupyter', 'Google Analytics 4', 'Firebase', 'Postman', 'Raspberry Pi', 'ESP32'],
+];
+---
+
+<div class="defile" data-defile>
+  <div class="boite defile__tete">
+    <h2 id="t-outils">Vous travaillez sur de vrais outils</h2>
+    <button type="button" aria-label="Mettre les logos en pause">
+      <Icone nom="pause" taille={24} class="i-pause" />
+      <Icone nom="play" taille={24} class="i-lire" />
+    </button>
+  </div>
+  {
+    BANDES.map((b) => (
+      <div class="bande">
+        {/* La copie, invisible aux lecteurs d'écran, rend la boucle sans fin. */}
+        {[false, true].map((copie) => (
+          <ul aria-hidden={copie ? 'true' : undefined}>
+            {b.map((o) => (
+              <li>
+                <svg width="36" height="36" viewBox="0 0 24 24" style={`color:${LOGOS[o]![1]}`} aria-hidden="true">
+                  <use href={`/logos/${LOGOS[o]![0]}.svg#l`} />
+                </svg>
+                {o}
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    ))
+  }
+  <div class="boite"><p class="petit doux">{P.site.logos_note}</p></div>
+</div>
+
+<script>
+  for (const d of document.querySelectorAll<HTMLElement>('[data-defile]')) {
+    const bouton = d.querySelector('button')!;
+    bouton.addEventListener('click', () => {
+      const pause = d.toggleAttribute('data-pause');
+      bouton.setAttribute('aria-label', pause ? 'Faire défiler les logos' : 'Mettre les logos en pause');
+    });
+    new IntersectionObserver(([x]) => d.toggleAttribute('data-vu', x!.isIntersecting)).observe(d);
+  }
+</script>
+
+<style>
+  .defile {
+    grid-template-columns: minmax(0, 1fr);
+    display: grid;
+    gap: var(--e4);
+    overflow: clip;
+  }
+  .defile__tete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e4);
+    margin-bottom: var(--e4);
+  }
+  button {
+    display: none;
+    flex: none;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    color: var(--blanc);
+    background: var(--nuit);
+    border-radius: 50%;
+  }
+  .defile :global(.i-lire),
+  .defile[data-pause] :global(.i-pause) {
+    display: none;
+  }
+  .defile[data-pause] :global(.i-lire) {
+    display: block;
+  }
+  .bande {
+    padding-inline: var(--marge);
+  }
+  .bande ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--e3);
+  }
+  .bande ul[aria-hidden] {
+    display: none;
+  }
+  li {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--e3);
+    min-height: 4.25rem;
+    padding: var(--e3) var(--e5) var(--e3) var(--e4);
+    font: 700 1.125rem/1 var(--titre);
+    white-space: nowrap;
+    border: 1px solid var(--ligne);
+    border-radius: 10px 999px 999px 10px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) button {
+      display: grid;
+    }
+    :global(.js) .bande {
+      display: flex;
+      width: max-content;
+      padding: 0;
+      animation: defile 60s linear infinite paused;
+    }
+    :global(.js) .bande + .bande {
+      animation-direction: reverse;
+    }
+    :global(.js) .bande ul,
+    :global(.js) .bande ul[aria-hidden] {
+      display: flex;
+      flex-wrap: nowrap;
+      padding-right: var(--e3);
+    }
+    :global(.js) .defile[data-vu]:not([data-pause]) .bande {
+      animation-play-state: running;
+    }
+    @media (hover: hover) {
+      :global(.js) .defile .bande:hover {
+        animation-play-state: paused !important;
+      }
+    }
+  }
+  @keyframes defile {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>

@@ -1,0 +1,8 @@
+---
+import Legal from '../components/Legal.astro';
+import { P } from '../lib/textes.ts';
+
+const L = P.confidentialite;
+---
+
+<Legal {...P.meta.confidentialite} h1={L.h1} intro={L.intro} sections={L.sections} />

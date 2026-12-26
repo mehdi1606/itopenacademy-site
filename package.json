@@ -1,0 +1,26 @@
+{
+  "name": "it-open-academy",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev --port 4321",
+    "build": "astro build",
+    "preview": "node scripts/preview.mjs --port 4322",
+    "check": "astro check",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test \"tests/*.test.mjs\"",
+    "og": "node scripts/og.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/red-hat-display": "^6.0.0",
+    "@fontsource-variable/red-hat-text": "^6.0.0",
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "three": "^0.188.0",
+    "typescript": "^6.0.3"
+  }
+}

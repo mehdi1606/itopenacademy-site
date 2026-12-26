@@ -1,0 +1,122 @@
+---
+// Contact : quatre façons de joindre le centre, l'adresse, les horaires.
+import Base from '../layouts/Base.astro';
+import Tete from '../components/Tete.astro';
+import Icone from '../components/Icone.astro';
+import IconeWhatsApp from '../components/IconeWhatsApp.astro';
+import { P } from '../lib/textes.ts';
+import { CARTE, PAGES } from '../lib/liens.ts';
+import { SITE } from '../lib/site.ts';
+import { whatsappLink } from '../lib/format.ts';
+
+const miettes = [{ label: 'Accueil', href: PAGES.accueil }, { label: 'Contact' }];
+const canaux = [
+  { t: 'Téléphone', v: SITE.telephone.affiche, href: `tel:${SITE.telephone.tel}`, i: 'phone' },
+  { t: 'E-mail', v: SITE.email, href: `mailto:${SITE.email}`, i: 'mail' },
+  { t: 'Instagram', v: `@${SITE.instagram.nom}`, href: SITE.instagram.url, i: 'instagram', dehors: true },
+  { t: 'Adresse', v: '23, rue Carnot, 9e étage', href: CARTE, i: 'map-pin', dehors: true },
+];
+---
+
+<Base title={P.meta.contact.title} description={P.meta.contact.description} {miettes} sansAppel>
+  <Tete {miettes} titre="Parlons-en" chapo="Un message WhatsApp suffit pour commencer.">
+    <a class="bouton bouton--large" href={whatsappLink(P.site.message_defaut)} target="_blank" rel="noopener">
+      <IconeWhatsApp /> {SITE.whatsapp.affiche}
+    </a>
+  </Tete>
+  <section class="boite" aria-label="Autres moyens de contact">
+    <ul class="canaux">
+      {
+        canaux.map((c) => (
+          <li>
+            <a href={c.href} target={c.dehors ? '_blank' : undefined} rel={c.dehors ? 'noopener noreferrer' : undefined}>
+              <Icone nom={c.i} taille={28} />
+              <span>
+                <small class="doux">{c.t}</small>
+                <b>{c.v}</b>
+              </span>
+              <Icone nom={c.dehors ? 'dehors' : 'fleche'} taille={20} class="va" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+  <section class="section">
+    <div class="boite bas">
+      <div class="pile">
+        <h2>Ouvert du lundi au samedi</h2>
+        <p class="chapo">De 9 h 30 à 19 h 30, à Tanger.</p>
+        <a class="lien" href={PAGES.centre}>Venir au centre <Icone nom="fleche" taille={18} class="va" /></a>
+      </div>
+      <div class="pile">
+        <h2>Pour une équipe</h2>
+        <p class="chapo">Choisissez vos besoins, le message se prépare tout seul.</p>
+        <a class="lien" href={`${PAGES.entreprises}#devis`}>Préparer un devis <Icone nom="fleche" taille={18} class="va" /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .canaux {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+    gap: var(--e3);
+  }
+  .canaux a {
+    display: flex;
+    align-items: center;
+    gap: var(--e4);
+    min-height: 6rem;
+    padding: var(--e4) var(--e6) var(--e4) var(--e5);
+    text-decoration: none;
+    background: var(--brume);
+    border-radius: 14px;
+    transition: background-color 0.2s;
+  }
+  .canaux a:hover {
+    background: var(--peche);
+  }
+  .canaux a > :global(svg:first-child) {
+    color: #c4560f;
+  }
+  .canaux :global(svg) {
+    flex: none;
+  }
+  .canaux :global(.va) {
+    margin-left: auto;
+  }
+  .canaux span {
+    min-width: 0;
+  }
+  .canaux small,
+  .canaux b {
+    display: block;
+  }
+  .canaux small {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  .canaux b {
+    font: 700 1.1875rem/1.35 var(--titre);
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 40rem) {
+    .canaux a {
+      gap: var(--e3);
+      padding-inline: var(--e4) var(--e5);
+    }
+    .canaux b {
+      font-size: 1.0625rem;
+    }
+  }
+  .bas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--e7) var(--e8);
+  }
+  .bas .pile {
+    justify-items: start;
+  }
+</style>

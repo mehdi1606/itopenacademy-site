@@ -1,0 +1,197 @@
+{
+  "poles": [
+    {
+      "nom": "Qualité & HSE",
+      "slug": "qualite-hse",
+      "probleme": "L’audit client approche et nos dossiers ne sont pas prêts. Et le même défaut revient encore.",
+      "apres": "Vos équipes savent préparer et mener un audit interne, monter un dossier PPAP et une AMDEC, remonter à la cause d’un défaut et appliquer les réflexes de sécurité au poste.",
+      "formations": ["e-iatf-16949-iso-9001", "e-en-9100", "e-core-tools", "e-resolution-problemes", "e-hse"],
+      "question": "Quel référentiel ou quelle exigence client devez-vous respecter, et quand a lieu votre prochain audit ?"
+    },
+    {
+      "nom": "Lean & Amélioration continue",
+      "slug": "lean-amelioration-continue",
+      "probleme": "On court toute la journée, les changements de série sont longs et l’atelier est encombré.",
+      "apres": "Vos équipes savent repérer les gaspillages, mener un chantier 5S, cartographier un flux, préparer un changement de série et mesurer un TRS.",
+      "formations": ["e-lean-manufacturing", "e-5s", "e-vsm-smed-kaizen", "e-tpm", "e-lean-six-sigma"],
+      "question": "Sur quelle ligne ou quelle zone voulez-vous commencer, et qu’est-ce qui vous y fait perdre le plus de temps ?"
+    },
+    {
+      "nom": "Maintenance & Automatisme",
+      "slug": "maintenance-automatisme",
+      "probleme": "Quand la machine s’arrête, une seule personne sait la dépanner. Les autres attendent.",
+      "apres": "Vos techniciens savent lire un schéma, diagnostiquer une armoire électrique ou un circuit pneumatique, intervenir sur un programme d’automate et reprendre une trajectoire de robot en sécurité.",
+      "formations": ["e-electricite-industrielle", "e-pneumatique", "e-automates-siemens", "e-robotique-industrielle", "e-industrie-5-0"],
+      "question": "Quelles machines et quels automates avez-vous dans l’atelier, et quelles pannes reviennent le plus souvent ?"
+    },
+    {
+      "nom": "Câblage & Production",
+      "slug": "cablage-production",
+      "probleme": "Les défauts de sertissage passent au contrôle, et mes chefs de ligne ont du mal à tenir leur équipe.",
+      "apres": "Vos opérateurs savent réaliser et contrôler un sertissage. Vos chefs de ligne savent animer leur équipe et suivre les objectifs de la ligne.",
+      "formations": ["e-process-cablage", "e-chef-de-ligne"],
+      "question": "Qui voulez-vous former en premier : les opérateurs au poste ou les chefs de ligne ?"
+    },
+    {
+      "nom": "Logistique & Supply chain",
+      "slug": "logistique-supply-chain",
+      "probleme": "Le stock à l’écran n’est jamais celui du dépôt, et chaque dossier d’import nous réserve une surprise.",
+      "apres": "Vos équipes savent tenir un stock, réaliser un inventaire, traiter les écarts et préparer les documents d’une opération d’import-export.",
+      "formations": ["e-gestion-stocks", "e-logistique-internationale"],
+      "question": "Où se créent vos écarts : à la réception, au stockage, à la préparation ou à l’expédition ?"
+    },
+    {
+      "nom": "ERP",
+      "slug": "erp",
+      "probleme": "On a payé un ERP, mais tout le monde continue de travailler sur ses fichiers Excel.",
+      "apres": "Vos utilisateurs clés savent travailler dans leur module, saisir chaque opération au bon endroit et retrouver l’information sans passer par un fichier à part.",
+      "formations": ["e-sap", "e-odoo"],
+      "question": "Quel ERP utilisez-vous, quels modules sont en service, et qui s’en sert tous les jours ?"
+    },
+    {
+      "nom": "Bureautique & Data",
+      "slug": "bureautique-data",
+      "probleme": "Le rapport du lundi est prêt le mardi, et personne n’a le même chiffre.",
+      "apres": "Vos collaborateurs savent construire un fichier Excel fiable, automatiser un tableau répétitif et présenter leurs données dans un rapport Power BI.",
+      "formations": ["e-excel", "e-power-bi-vba"],
+      "question": "Quel rapport vous prend le plus de temps chaque semaine, et qui le prépare ?"
+    },
+    {
+      "nom": "Réseaux & Cybersécurité",
+      "slug": "reseaux-cybersecurite",
+      "probleme": "Quelqu’un a encore cliqué sur le lien. Et quand le réseau tombe, on appelle le prestataire.",
+      "apres": "Vos collaborateurs savent reconnaître une tentative de fraude et réagir. Votre équipe IT sait configurer et dépanner un réseau, et se prépare à l’examen CCNA.",
+      "formations": ["e-reseaux-cisco-ccna", "e-sensibilisation-cybersecurite"],
+      "question": "Voulez-vous sensibiliser tous vos collaborateurs, ou faire monter en compétence votre équipe IT ?"
+    },
+    {
+      "nom": "ServiceNow & ITIL",
+      "slug": "servicenow-itil",
+      "probleme": "Les tickets s’empilent, les demandes arrivent par e-mail, et l’IT et les métiers ne parlent pas la même langue.",
+      "apres": "Vos utilisateurs savent saisir et suivre une demande. Vos équipes savent configurer la plateforme et partagent le vocabulaire ITIL.",
+      "formations": ["e-servicenow-utilisateurs", "e-servicenow-administration", "e-itil-4-foundation"],
+      "question": "ServiceNow est-il déjà en place chez vous, et qui faut-il former : les utilisateurs, les administrateurs ou les deux ?"
+    },
+    {
+      "nom": "CRM & Relation client",
+      "slug": "crm-relation-client",
+      "probleme": "Chaque commercial garde ses contacts dans son carnet, et la qualité des appels dépend de qui décroche.",
+      "apres": "Vos commerciaux savent tenir leur pipeline à jour dans le CRM. Vos conseillers savent écouter un client, gérer un appel difficile et suivre leurs indicateurs avec la même méthode.",
+      "formations": ["e-crm-commerciaux", "e-qualite-service-centre-appels"],
+      "question": "Quel CRM utilisez-vous, et qu’est-ce qui vous manque aujourd’hui pour suivre un client du premier appel à la vente ?"
+    },
+    {
+      "nom": "IA en entreprise",
+      "slug": "ia-entreprise",
+      "probleme": "Tout le monde utilise ChatGPT dans son coin, sans règles, et je ne sais pas ce qu’on y colle.",
+      "apres": "Vos équipes savent rédiger une demande claire à l’IA, vérifier la réponse, protéger les données de l’entreprise et automatiser une première tâche répétitive.",
+      "formations": ["e-chatgpt-copilot", "e-automatisation-ia", "e-ia-relation-client"],
+      "question": "Quelles tâches répétitives voulez-vous alléger, et quelles données ne doivent jamais sortir de l’entreprise ?"
+    },
+    {
+      "nom": "Management & Langues",
+      "slug": "management-langues",
+      "probleme": "Mon meilleur technicien est devenu chef d’équipe et il est perdu. Et pendant l’audit en anglais, personne n’ose parler.",
+      "apres": "Vos chefs d’équipe savent communiquer, motiver et gérer un conflit. Vos équipes savent échanger en anglais avec un client ou un auditeur, à l’oral et par e-mail.",
+      "formations": ["e-management-equipe", "e-anglais-technique"],
+      "question": "Qui encadre une équipe depuis peu chez vous, et dans quelles situations vos équipes doivent-elles parler anglais ?"
+    }
+  ],
+  "problemes": [
+    {
+      "p": "Le même défaut revient toutes les semaines.",
+      "s": "Vos équipes remontent à la cause, la traitent et vérifient qu’elle ne revient pas.",
+      "poles": ["Qualité & HSE", "Lean & Amélioration continue"]
+    },
+    {
+      "p": "La ligne s’arrête, et tout le monde attend le technicien.",
+      "s": "Vos opérateurs repèrent la panne, la décrivent bien et agissent en sécurité.",
+      "poles": ["Maintenance & Automatisme", "Câblage & Production"]
+    },
+    {
+      "p": "Le stock à l’écran n’est jamais celui du dépôt.",
+      "s": "Vos équipes saisissent chaque mouvement au bon moment et savent traiter les écarts.",
+      "poles": ["Logistique & Supply chain", "ERP"]
+    },
+    {
+      "p": "Le rapport du lundi est prêt le mardi.",
+      "s": "Vos équipes automatisent leurs tableaux et utilisent l’IA à bon escient.",
+      "poles": ["Bureautique & Data", "IA en entreprise"]
+    },
+    {
+      "p": "Les tickets s’empilent, et quelqu’un a encore cliqué sur le lien.",
+      "s": "Le support trie et suit les demandes. Les équipes reconnaissent les pièges.",
+      "poles": ["ServiceNow & ITIL", "Réseaux & Cybersécurité"]
+    },
+    {
+      "p": "Le client espagnol appelle, et chacun regarde ses chaussures.",
+      "s": "Vos équipes répondent dans sa langue et notent la suite à donner dans le CRM.",
+      "poles": ["CRM & Relation client", "Management & Langues"]
+    }
+  ],
+  "message": {
+    "intro": "Bonjour, je souhaite un devis pour former mon équipe.",
+    "lignes": [
+      "Entreprise : {entreprise}",
+      "Besoins : {besoins}",
+      "Nombre de personnes : {nombre}",
+      "Lieu : {lieu}"
+    ],
+    "regles": [
+      "Le message commence toujours par la phrase d’introduction.",
+      "Chaque ligne s’écrit sur une nouvelle ligne, dans l’ordre : entreprise, besoins, nombre de personnes, lieu.",
+      "Une ligne est omise quand sa valeur est vide, espaces retirés.",
+      "Les besoins sont les noms exacts des pôles choisis, séparés par une virgule et une espace.",
+      "Le nombre de personnes est ignoré s’il vaut zéro, s’il est négatif ou s’il n’est pas un nombre.",
+      "Le lieu est l’une des valeurs de la liste « lieux ».",
+      "Rien n’est envoyé automatiquement : le visiteur relit le message et l’envoie lui-même dans WhatsApp."
+    ],
+    "lieux": ["Dans nos locaux", "Au centre, à Tanger", "À discuter"]
+  },
+  "combinaisons": [
+    {
+      "titre": "Qualité : préparer l’audit et traiter les défauts",
+      "pour": "L’équipe qualité et les responsables de production d’un site industriel.",
+      "formations": ["e-iatf-16949-iso-9001", "e-resolution-problemes", "e-5s"],
+      "duree_totale": "6 jours",
+      "note": "Idée à discuter, pas une offre figée."
+    },
+    {
+      "titre": "Maintenance : diagnostiquer une panne sans attendre",
+      "pour": "Les techniciens de maintenance et les régleurs de l’atelier.",
+      "formations": ["e-electricite-industrielle", "e-pneumatique", "e-tpm"],
+      "duree_totale": "8 jours",
+      "note": "Idée à discuter, pas une offre figée."
+    },
+    {
+      "titre": "Logistique : un stock tenu, du dépôt à l’export",
+      "pour": "Les magasiniers, les gestionnaires de stock et l’équipe import-export.",
+      "formations": ["e-gestion-stocks", "e-logistique-internationale", "e-5s"],
+      "duree_totale": "5 jours",
+      "note": "Idée à discuter, pas une offre figée."
+    },
+    {
+      "titre": "Bureau & IA : des tableaux automatisés et une IA bien utilisée",
+      "pour": "Les assistants, les contrôleurs de gestion et les équipes administratives.",
+      "formations": ["e-excel", "e-power-bi-vba", "e-chatgpt-copilot", "e-automatisation-ia"],
+      "note": "Idée à discuter, pas une offre figée."
+    }
+  ],
+  "controle": {
+    "total": 35,
+    "par_pole": {
+      "Qualité & HSE": 5,
+      "Lean & Amélioration continue": 5,
+      "Maintenance & Automatisme": 5,
+      "Câblage & Production": 2,
+      "Logistique & Supply chain": 2,
+      "ERP": 2,
+      "Bureautique & Data": 2,
+      "Réseaux & Cybersécurité": 2,
+      "ServiceNow & ITIL": 3,
+      "CRM & Relation client": 2,
+      "IA en entreprise": 3,
+      "Management & Langues": 2
+    }
+  }
+}

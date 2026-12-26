@@ -1,0 +1,125 @@
+---
+// Les quatre parcours, comparés à la même échelle.
+import Base from '../../layouts/Base.astro';
+import Tete from '../../components/Tete.astro';
+import Icone from '../../components/Icone.astro';
+import Icone3D from '../../components/Icone3D.astro';
+import Logos from '../../components/Logos.astro';
+import BarreParcours from '../../components/BarreParcours.astro';
+import { P } from '../../lib/textes.ts';
+import { PAGES } from '../../lib/liens.ts';
+import { formation, parcours } from '../../lib/data.ts';
+
+const miettes = [{ label: 'Accueil', href: PAGES.accueil }, { label: 'Parcours' }];
+const ICONES: Record<string, string> = { dev: 'code-xml', media: 'megaphone', data: 'chart-column', it: 'server' };
+const max = Math.max(...parcours.map((p) => p.total));
+---
+
+<Base title={P.meta.parcours.title} description={P.meta.parcours.description} {miettes}>
+  <Tete {miettes} titre="Quatre parcours pour préparer un métier" chapo="Plusieurs formations, dans le bon ordre, et un vrai projet à la fin." photo="groupe">
+    <a class="lien" href={PAGES.orientation}>Lequel me correspond ? <Icone nom="fleche" taille={18} class="va" /></a>
+  </Tete>
+  <section class="section brume" aria-label="Les quatre parcours">
+    <ul class="boite liste">
+      {
+        parcours.map((p) => (
+          <li>
+            <div class="liste__t">
+              <Icone3D nom={ICONES[p.id] ?? 'route'} taille={88} auto />
+              <h2>
+                <a data-morphe href={`${PAGES.parcours}${p.slug}/`}>
+                  <span data-titre>{p.nom}</span>
+                </a>
+              </h2>
+              <p class="liste__h">{p.total}&nbsp;h</p>
+            </div>
+            <BarreParcours {p} {max} />
+            <Logos outils={p.formations.flatMap((x) => formation(x.id)?.outils ?? [])} max={9} taille={30} />
+            <div class="liste__b">
+              <p>
+                <b>Votre projet final</b>
+                <span class="doux">{p.sortie}</span>
+              </p>
+              <a class="bouton bouton--nuit bouton--large" href={`${PAGES.parcours}${p.slug}/`}>
+                Voir le parcours<span class="cache"> {p.nom}</span> <Icone nom="fleche" taille={20} class="va" />
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+  <section class="section">
+    <div class="boite court">
+      <div class="pile">
+        <h2>Moins de temps ?</h2>
+        <p class="chapo">Une formation courte, ou deux formations qui se complètent.</p>
+      </div>
+      <a class="bouton bouton--vide bouton--large" href={PAGES.packs}>Voir les packs <Icone nom="fleche" taille={20} class="va" /></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .liste {
+    display: grid;
+    gap: var(--e5);
+  }
+  .liste > li {
+    display: grid;
+    gap: var(--e5);
+    padding: clamp(1.25rem, 0.6rem + 2.6vw, 2.75rem);
+    background: var(--blanc);
+    border-radius: var(--r-grand);
+  }
+  .liste__t {
+    display: flex;
+    align-items: center;
+    gap: var(--e4);
+  }
+  .liste h2 {
+    flex: 1;
+    min-width: 0;
+    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  }
+  .liste h2 a {
+    display: block;
+    padding-block: var(--e2);
+    text-decoration: none;
+  }
+  .liste h2 span {
+    display: inline-block;
+  }
+  .liste__h {
+    font: 800 clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem) / 1 var(--titre);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .liste__b,
+  .court {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e5);
+    align-items: center;
+    justify-content: space-between;
+  }
+  .liste__b b,
+  .liste__b span.doux {
+    display: block;
+  }
+  .liste__b b {
+    font-family: var(--titre);
+  }
+  @media (max-width: 24rem) {
+    .liste__t {
+      flex-wrap: wrap;
+    }
+    .liste h2 {
+      flex-basis: 100%;
+      order: 3;
+    }
+    .liste__h {
+      margin-left: auto;
+    }
+  }
+</style>

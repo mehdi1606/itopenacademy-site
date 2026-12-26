@@ -1,0 +1,17 @@
+---
+// Icône décorative : une forme de public/icones.svg (planche faite par scripts/icones.mjs).
+interface Props {
+  nom: string;
+  taille?: number;
+  class?: string;
+}
+const { nom, taille = 24, class: classe } = Astro.props;
+---
+
+<svg class:list={['icone', classe]} width={taille} height={taille} aria-hidden="true" focusable="false"><use href={`/icones.svg#${nom}`}></use></svg>
+
+<style>
+  .icone {
+    flex: none;
+  }
+</style>

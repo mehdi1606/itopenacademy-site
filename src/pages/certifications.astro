@@ -1,0 +1,207 @@
+---
+// Certifications que le centre aide à préparer (data/certifications.json).
+// Seules les fiches « publier: true » sont montrées ; `note` n'est jamais affiché.
+// Tout champ vide ou « À CONFIRMER » est caché. Aucun logo d'éditeur.
+import Base from '../layouts/Base.astro';
+import Tete from '../components/Tete.astro';
+import Icone from '../components/Icone.astro';
+import Icone3D from '../components/Icone3D.astro';
+import { P } from '../lib/textes.ts';
+import { PAGES } from '../lib/liens.ts';
+import { fill, whatsappLink } from '../lib/format.ts';
+import { iconeDe } from '../lib/icones.ts';
+import { certifications, formation } from '../lib/data.ts';
+
+const L = P.certifications;
+const montrable = (v: string | null | undefined): string => {
+  const t = (v ?? '').trim();
+  return t && !/CONFIRMER/i.test(t) ? t : '';
+};
+const dateFr = (iso: string): string => {
+  const d = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return '';
+  return new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d);
+};
+/** Nom court pour le message : sans la partie après le tiret ni les longues parenthèses. */
+const nomCourt = (nom: string) =>
+  nom
+    .split(' — ')[0]!
+    .replace(/\s*\([^)]{13,}\)/g, '')
+    .trim();
+
+const fiches = certifications
+  .filter((c) => c.publier === true && montrable(c.libelle))
+  .map((c) => {
+    const lien = montrable(c.lien_officiel);
+    return {
+      id: c.id,
+      libelle: montrable(c.libelle),
+      titre: montrable(c.libelle).replace(/^Préparation (à la certification|aux certifications|aux examens|à l’examen|à) /i, ''),
+      faits: [
+        ['Examen', montrable(c.nom_officiel)],
+        ['Code', montrable(c.code_examen)],
+        ['Organisme', montrable(c.organisme)],
+        ['Pour qui', montrable(c.pour_qui)],
+        ['Prérequis officiels', montrable(c.prerequis_officiels)],
+      ].filter((x) => x[1]),
+      organisme: montrable(c.organisme),
+      lien: /^https:\/\//.test(lien) ? lien : '',
+      alerte: montrable(c.alerte) || (c.statut === 'modifié' ? L.modifie : ''),
+      verification: c.controle === 'partiel' ? L.champs.verification_partielle : L.champs.verification,
+      date: c.date_verification ? dateFr(c.date_verification) : '',
+      cours: c.formations.map((id) => formation(id)).filter((f) => f !== undefined),
+      wa: whatsappLink(fill(L.message, { nom: nomCourt(c.nom_officiel) })),
+    };
+  });
+const miettes = [{ label: 'Accueil', href: PAGES.accueil }, { label: 'Certifications' }];
+---
+
+<Base title={P.meta.certifications.title} description={P.meta.certifications.description} {miettes}>
+  <Tete {miettes} titre="Préparez une certification" chapo="Le centre vous prépare. L’examen se passe auprès de l’organisme officiel, qui délivre la certification." />
+
+  <section class="boite liste" aria-label="Certifications à préparer">
+    {
+      fiches.map((c) => (
+        <details class="volet" name="certif" id={c.id}>
+          <summary>
+            <Icone3D nom={c.cours[0] ? iconeDe(c.cours[0]) : 'award'} taille={64} />
+            <span class="nom">
+              <h2>{c.titre}</h2>
+              <small class="doux">{c.organisme}</small>
+            </span>
+            {c.alerte && <span class="change">Examen en évolution</span>}
+            <Icone nom="plus" taille={24} />
+          </summary>
+          <div class="volet__corps corps">
+            <p class="corps__l">{c.libelle}</p>
+            {c.alerte && <p class="alerte">{c.alerte}</p>}
+            <dl>
+              {c.faits.map(([t, v]) => (
+                <div>
+                  <dt>{t}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+            {c.cours.length > 0 && (
+              <ul class="rang">
+                {c.cours.map((f) => (
+                  <li>
+                    <a class="puce" href={`${PAGES.formations}${f.id}/`}>
+                      {f.name}, {f.pub === 'e' ? 'pour les entreprises' : 'pour vous'} <Icone nom="fleche" taille={16} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p class="rang">
+              <a class="bouton" href={c.wa} target="_blank" rel="noopener">
+                Demander la préparation<span class="cache"> : {c.titre}</span>
+              </a>
+              {c.lien && (
+                <a class="lien" href={c.lien} target="_blank" rel="noopener noreferrer">
+                  Site officiel<span class="cache"> de {c.organisme} (nouvel onglet)</span> <Icone nom="dehors" taille={18} />
+                </a>
+              )}
+            </p>
+            {c.date && <p class="petit doux">{fill(c.verification, { date: c.date })}</p>}
+          </div>
+        </details>
+      ))
+    }
+    <p class="doux fin">Dans tous les cas, vous recevez une attestation de formation IT Open Academy.</p>
+  </section>
+</Base>
+
+<script>
+  // Un lien vers une certification ouvre sa fiche.
+  const ouvrir = () => {
+    const d = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (d instanceof HTMLDetailsElement) {
+      d.open = true;
+      d.scrollIntoView();
+    }
+  };
+  ouvrir();
+  addEventListener('hashchange', ouvrir);
+</script>
+
+<style>
+  .liste {
+    padding-bottom: var(--section);
+  }
+  .volet:first-child {
+    border-top: 1px solid var(--ligne);
+  }
+  summary {
+    min-height: 5.5rem;
+  }
+  summary > .nom {
+    flex: 1;
+  }
+  summary h2 {
+    font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+    line-height: 1.2;
+  }
+  summary small {
+    display: block;
+    margin-top: var(--e1);
+    font: 400 1rem/1.4 var(--texte);
+  }
+  .change {
+    padding: var(--e1) var(--e3);
+    font: 600 0.875rem/1.4 var(--titre);
+    background: var(--peche);
+    border-radius: 999px;
+  }
+  .corps {
+    display: grid;
+    gap: var(--e5);
+    max-width: 54rem;
+  }
+  .corps__l {
+    font-weight: 600;
+  }
+  .alerte {
+    max-width: none;
+    padding: var(--e4) var(--e5);
+    background: var(--peche);
+    border-radius: 14px;
+  }
+  dl {
+    border-top: 1px solid var(--ligne);
+  }
+  dl div {
+    display: grid;
+    gap: 0 var(--e5);
+    padding-block: var(--e3);
+    border-bottom: 1px solid var(--ligne);
+  }
+  dt {
+    color: var(--doux);
+  }
+  dd {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .fin {
+    margin-top: var(--e6);
+  }
+  @media (min-width: 40rem) {
+    dl div {
+      grid-template-columns: 12rem 1fr;
+    }
+  }
+  @media (max-width: 39.99rem) {
+    summary {
+      flex-wrap: wrap;
+      gap: var(--e2) var(--e4);
+    }
+    .change {
+      order: 3;
+    }
+    summary > .nom {
+      flex: 1 1 50%;
+    }
+  }
+</style>

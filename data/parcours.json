@@ -1,0 +1,67 @@
+[
+  {
+    "id": "dev",
+    "slug": "developpeur-full-stack",
+    "nom": "Développeur Full Stack",
+    "txt": "Environ 162 h pour construire une application entière : ce que l’on voit à l’écran et tout ce qui travaille derrière.",
+    "sortie": "Une application web complète, que vous savez montrer et expliquer.",
+    "etage": 5,
+    "formations": [
+      { "id": "git-github", "h": 12 },
+      { "id": "frontend", "h": 60 },
+      { "id": "react-js", "h": 40 },
+      { "id": "backend-node-express", "h": 50 }
+    ],
+    "total": 162,
+    "ordre_note": "Vous commencez par Git, court, pour sauvegarder votre travail dès le premier jour ; puis vous construisez les pages, vous les rendez vivantes avec React, et vous finissez par le serveur et les données."
+  },
+  {
+    "id": "media",
+    "slug": "media-buyer-createur-de-contenu",
+    "nom": "Media Buyer & Créateur de contenu",
+    "txt": "Environ 126 h pour créer les contenus, acheter la publicité et lire les résultats sans se raconter d’histoires.",
+    "sortie": "Une campagne complète : visuels, vidéos, ciblage, budget et bilan.",
+    "etage": 4,
+    "formations": [
+      { "id": "canva", "h": 16 },
+      { "id": "photoshop-illustrator", "h": 40 },
+      { "id": "copywriting-script-video", "h": 16 },
+      { "id": "meta-ads", "h": 30 },
+      { "id": "tiktok-google-ads", "h": 24 }
+    ],
+    "total": 126,
+    "ordre_note": "Vous apprenez d’abord à créer les images, puis à écrire les textes qui les accompagnent, et seulement ensuite à les diffuser en publicité : Facebook et Instagram d’abord, TikTok et Google après."
+  },
+  {
+    "id": "data",
+    "slug": "data-analyst-ia",
+    "nom": "Data Analyst & IA",
+    "txt": "Environ 130 h pour transformer des fichiers en désordre en réponses claires, avec l’IA comme assistante.",
+    "sortie": "Une analyse de bout en bout et son tableau de bord, prêts à présenter.",
+    "etage": 6,
+    "formations": [
+      { "id": "python-debutants", "h": 30 },
+      { "id": "data-visualisation", "h": 40 },
+      { "id": "automatisation-n8n-make", "h": 20 },
+      { "id": "generative-ai-agents", "h": 40 }
+    ],
+    "total": 130,
+    "ordre_note": "Vous apprenez d’abord à programmer avec Python, puis à faire parler les données dans un tableau de bord, puis à automatiser des tâches sans coder, et enfin à utiliser l’IA, qui s’appuie sur tout ce qui précède."
+  },
+  {
+    "id": "it",
+    "slug": "technicien-it-servicenow",
+    "nom": "Technicien IT & ServiceNow",
+    "txt": "Environ 161 h pour installer, dépanner, sécuriser et suivre chaque demande, du premier appel à la résolution.",
+    "sortie": "Un environnement informatique installé, sécurisé et documenté.",
+    "etage": 7,
+    "formations": [
+      { "id": "linux", "h": 30 },
+      { "id": "reseaux-cisco-ccna", "h": 70 },
+      { "id": "itil-4-foundation", "h": 21 },
+      { "id": "servicenow-administration", "h": 40 }
+    ],
+    "total": 161,
+    "ordre_note": "Vous commencez par la machine (Linux), puis le réseau qui relie les machines, puis la méthode pour organiser un service informatique (ITIL), et enfin ServiceNow, l’outil qui applique cette méthode."
+  }
+]

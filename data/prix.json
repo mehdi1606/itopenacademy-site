@@ -1,0 +1,12 @@
+{
+  "_note": "Prix de départ en DH, par personne, hors examen officiel. Source : document du centre « Guide : offres particuliers » (23 décembre 2026). Affichage demandé par le propriétaire le 24 décembre 2026. Pour cacher un prix, retirer sa ligne. Aucun autre prix ne doit être écrit ailleurs.",
+  "particuliers": {
+    "itil-4-foundation": 2200,
+    "helpdesk-it": 1500,
+    "linux": 1900,
+    "meta-ads": 2200,
+    "word-excel-powerpoint": 1300,
+    "servicenow-administration": 3200,
+    "data-visualisation": 2500
+  }
+}

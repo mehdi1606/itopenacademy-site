@@ -1,0 +1,268 @@
+---
+// Packs : formations courtes, mini-packs de deux formations, parcours, équipes.
+// Heures et jours calculés (src/lib/packs.ts), prix lus dans data/prix.json. Aucune date.
+import Base from '../layouts/Base.astro';
+import Tete from '../components/Tete.astro';
+import Icone from '../components/Icone.astro';
+import Icone3D from '../components/Icone3D.astro';
+import Logos from '../components/Logos.astro';
+import { P } from '../lib/textes.ts';
+import { PAGES } from '../lib/liens.ts';
+import { fill, whatsappLink } from '../lib/format.ts';
+import { dureeLabel, parcours, resultatDe } from '../lib/data.ts';
+import { courtes, miniPacks } from '../lib/packs.ts';
+import { iconeDe } from '../lib/icones.ts';
+import { nombre, prixDe, prixTotal } from '../lib/prix.ts';
+
+const miettes = [{ label: 'Accueil', href: PAGES.accueil }, { label: 'Packs' }];
+const besoin = (pre?: string | null) => (pre && !/^aucun/i.test(pre.trim()) ? pre.trim() : '');
+---
+
+<Base title={P.meta.packs.title} description={P.meta.packs.description} {miettes}>
+  <Tete {miettes} titre="Formations courtes et packs" chapo="Quelques heures pour une compétence, ou deux formations qui se complètent." />
+
+  <section class="section brume" id="courtes" aria-labelledby="t-courtes">
+    <div class="boite">
+      <div class="tete">
+        <h2 id="t-courtes">Une compétence, vite</h2>
+        <p class="chapo">{P.site.prix.note}</p>
+      </div>
+      <ul class="courtes">
+        {
+          courtes.map((f) => {
+            const prix = prixDe(f.id);
+            const pre = besoin(f.pre);
+            return (
+              <li>
+                <span class="courtes__i"><Icone3D nom={iconeDe(f)} taille={64} /><Logos outils={f.outils} /></span>
+                <h3>
+                  <a data-morphe href={`${PAGES.formations}${f.id}/`}>
+                    <span data-titre>{f.name}</span>
+                  </a>
+                </h3>
+                <p class="doux">{(resultatDe(f) ?? f.txt).replace(/^Après cette formation, vous savez /, 'Vous savez ')}</p>
+                {pre && <p class="petit doux">À savoir avant : {pre}</p>}
+                <p class="prix">
+                  <b>{dureeLabel(f)}</b>
+                  {prix && <span>À partir de {nombre(prix)} DH</span>}
+                </p>
+                <a class="lien" href={whatsappLink(fill(P.fiche.message_particulier, { nom: f.name }))} target="_blank" rel="noopener">
+                  Demander<span class="cache"> la formation {f.name}</span> <Icone nom="fleche" taille={18} class="va" />
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="mini-packs" aria-labelledby="t-mini">
+    <div class="boite">
+      <div class="tete">
+        <h2 id="t-mini">Deux formations qui vont ensemble</h2>
+        <p class="chapo">Chaque pack additionne les heures et les prix de ses deux formations.</p>
+      </div>
+      <ul class="minis" data-mini>
+        {
+          miniPacks.map((p) => {
+            const prix = prixTotal(p.fiches.map((f) => f.id));
+            const pre = besoin(p.fiches[0]!.pre);
+            return (
+              <li id={`pack-${p.id}`}>
+                <div class="pile">
+                  <h3>{p.nom}</h3>
+                  <p class="doux">{p.pour}</p>
+                </div>
+                <ol>
+                  {p.fiches.map((f) => (
+                    <li style={`flex-grow:${f.h}`}>
+                      <a href={`${PAGES.formations}${f.id}/`}>{f.name}</a>
+                      <b>{dureeLabel(f)}</b>
+                    </li>
+                  ))}
+                </ol>
+                {pre && <p class="petit doux">À savoir avant : {pre}</p>}
+                <div class="minis__bas">
+                  <p class="prix">
+                    <b>{p.total} h</b>
+                    {prix && <span>À partir de {nombre(prix)} DH</span>}
+                  </p>
+                  <a class="lien" href={whatsappLink(fill(P.packs.message, { nom: p.nom, contenu: p.fiches.map((f) => f.name).join(' + ') }))} target="_blank" rel="noopener">
+                    Demander ce pack<span class="cache"> : {p.nom}</span> <Icone nom="fleche" taille={18} class="va" />
+                  </a>
+                </div>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section nuit" aria-labelledby="t-longs">
+    <div class="boite suite">
+      <div class="pile">
+        <h2 id="t-longs">Vous visez un métier ?</h2>
+        <p class="chapo">Les parcours réunissent plusieurs formations et un projet final.</p>
+        <p><a class="lien" href={`${PAGES.entreprises}#t-packs`}>Pour une équipe, voyez les packs entreprises <Icone nom="fleche" taille={18} class="va" /></a></p>
+      </div>
+      <ul>
+        {
+          parcours.map((p) => (
+            <li>
+              <a href={`${PAGES.parcours}${p.slug}/`}>
+                <b>{p.nom}</b>
+                <span>{p.total} h</span>
+                <Icone nom="fleche" taille={20} class="va" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .courtes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+    gap: var(--e4);
+  }
+  .courtes > li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e3);
+    padding: var(--e5);
+    background: var(--blanc);
+    border-radius: 14px;
+  }
+  .courtes__i {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e3);
+  }
+  .courtes h3 {
+    margin-block: calc(var(--e2) * -1);
+    font-size: 1.25rem;
+  }
+  .courtes h3 a {
+    display: block;
+    padding-block: var(--e2);
+    text-decoration: none;
+  }
+  .courtes h3 a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--orange);
+  }
+  .courtes h3 span {
+    display: inline-block;
+  }
+  .courtes .prix {
+    margin-top: auto;
+  }
+  .courtes .lien {
+    align-self: start;
+  }
+  .prix {
+    font-family: var(--titre);
+    font-weight: 600;
+  }
+  .prix b {
+    display: block;
+    font: 800 1.75rem/1.2 var(--titre);
+    letter-spacing: -0.03em;
+  }
+  .minis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 1fr));
+    gap: var(--e5);
+  }
+  .minis > li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e4);
+    padding: clamp(1.25rem, 0.8rem + 1.6vw, 2rem);
+    border: 1px solid var(--ligne);
+    border-radius: var(--r-grand);
+  }
+  .minis ol {
+    display: flex;
+    gap: 4px;
+  }
+  .minis ol li {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--e2);
+    flex-basis: 30%;
+    min-width: 0;
+    padding: var(--e3) var(--e4);
+    background: #cddaea;
+    border-radius: 6px;
+  }
+  .minis ol li:last-child {
+    padding-right: var(--e6);
+    background: var(--orange);
+    border-radius: 6px 48px 48px 6px;
+  }
+  .minis ol a {
+    padding-block: 0.625rem;
+    font: 600 1rem/1.3 var(--titre);
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+  .minis ol a:hover {
+    text-decoration: underline;
+  }
+  .minis__bas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e3) var(--e5);
+    align-items: end;
+    justify-content: space-between;
+    margin-top: auto;
+  }
+  @media (max-width: 40rem) {
+    .minis ol {
+      flex-direction: column;
+    }
+    .minis ol li {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--e4);
+    }
+    .minis ol b {
+      white-space: nowrap;
+    }
+  }
+  .suite {
+    display: grid;
+    gap: var(--e6) var(--e8);
+  }
+  .suite ul {
+    border-top: 1px solid #3a5079;
+  }
+  .suite li a {
+    display: flex;
+    align-items: center;
+    gap: var(--e4);
+    min-height: 4.5rem;
+    text-decoration: none;
+    border-bottom: 1px solid #3a5079;
+  }
+  .suite li a:hover :global(.va) {
+    transform: translateX(4px);
+  }
+  .suite li b {
+    flex: 1;
+    font: 700 1.25rem/1.3 var(--titre);
+  }
+  @media (min-width: 64rem) {
+    .suite {
+      grid-template-columns: 1fr 1.2fr;
+    }
+  }
+</style>

@@ -1,0 +1,484 @@
+/* Système de design « IO » : les couleurs et les formes viennent du logo. Voir docs/systeme-design.md. */
+@font-face {
+  font-family: 'Red Hat Display';
+  src: url('@fontsource-variable/red-hat-display/files/red-hat-display-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Red Hat Text';
+  src: url('@fontsource-variable/red-hat-text/files/red-hat-text-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --nuit: #12233f;
+  --nuit-2: #1d3357;
+  --orange: #e86f1a;
+  --orange-clair: #f58a3c;
+  --peche: #fdeee2;
+  --blanc: #fff;
+  --brume: #eff3f8;
+  --ligne: #d3dce8;
+  --bord: #7486a1;
+  --doux: #4c5d79;
+  --doux-nuit: #b9c7dc;
+
+  --titre: 'Red Hat Display', 'Segoe UI', system-ui, sans-serif;
+  --texte: 'Red Hat Text', 'Segoe UI', system-ui, sans-serif;
+  --t-1: clamp(2.5rem, 1.55rem + 3.7vw, 4.75rem);
+  --t-2: clamp(1.875rem, 1.35rem + 2.1vw, 3.125rem);
+  --t-3: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --t-chapo: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --t-petit: 0.875rem;
+
+  --e1: 0.25rem;
+  --e2: 0.5rem;
+  --e3: 0.75rem;
+  --e4: 1rem;
+  --e5: 1.5rem;
+  --e6: 2rem;
+  --e7: 3rem;
+  --e8: 4rem;
+  --section: clamp(4rem, 2.4rem + 6.4vw, 7.5rem);
+  --marge: clamp(1.25rem, 0.6rem + 2.8vw, 3rem);
+
+  --r: 10px;
+  --r-grand: 20px;
+  /* La forme du « D » du logo : plate à gauche, ronde à droite. */
+  --d: 8px 999px 999px 8px;
+  --courbe: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --barre: 0px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--blanc);
+}
+body {
+  min-height: 100dvh;
+  font: 400 1.0625rem/1.6 var(--texte);
+  color: var(--nuit);
+  background: var(--blanc);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+img,
+svg,
+picture {
+  display: block;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+a,
+button,
+summary,
+label,
+select {
+  touch-action: manipulation;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+dd {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--titre);
+  font-weight: 700;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+h1 {
+  font-size: var(--t-1);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+h2 {
+  font-size: var(--t-2);
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+}
+h3 {
+  font-size: var(--t-3);
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+}
+p {
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+main:focus {
+  outline: none;
+}
+[hidden] {
+  display: none !important;
+}
+
+/* ─── mise en page */
+.boite {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: max(var(--marge), env(safe-area-inset-left)) max(var(--marge), env(safe-area-inset-right));
+}
+.section {
+  padding-block: var(--section);
+}
+.brume {
+  background: var(--brume);
+}
+.nuit {
+  color: var(--blanc);
+  background: var(--nuit);
+}
+.nuit :focus-visible {
+  outline-color: var(--orange-clair);
+}
+.tete {
+  display: grid;
+  gap: var(--e4);
+  margin-bottom: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+}
+.chapo {
+  font-size: var(--t-chapo);
+  color: var(--doux);
+}
+.doux {
+  color: var(--doux);
+}
+.nuit .chapo,
+.nuit .doux {
+  color: var(--doux-nuit);
+}
+.petit {
+  font-size: var(--t-petit);
+  line-height: 1.5;
+}
+.pile {
+  display: grid;
+  gap: var(--e4);
+  align-content: start;
+}
+.rang {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e3) var(--e4);
+  align-items: center;
+}
+.cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.evitement {
+  position: fixed;
+  z-index: 100;
+  top: var(--e3);
+  left: var(--e3);
+  padding: var(--e3) var(--e5);
+  color: var(--blanc);
+  background: var(--nuit);
+  border-radius: var(--r);
+  transform: translateY(-200%);
+}
+.evitement:focus {
+  transform: none;
+}
+
+/* ─── boutons : la forme du D */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e3);
+  min-height: 3.25rem;
+  padding: var(--e3) 1.625rem var(--e3) 1.375rem;
+  font: 700 1.0625rem/1.2 var(--titre);
+  text-align: center;
+  text-decoration: none;
+  color: var(--nuit);
+  background: var(--orange);
+  border-radius: var(--d);
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.2s var(--courbe);
+}
+.bouton svg {
+  flex: none;
+}
+.va {
+  transition: transform 0.3s var(--courbe);
+}
+.bouton--vide {
+  color: inherit;
+  background: none;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.bouton--nuit {
+  color: var(--blanc);
+  background: var(--nuit);
+}
+.bouton:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .bouton:hover {
+    background: var(--orange-clair);
+  }
+  .bouton--nuit:hover {
+    background: var(--nuit-2);
+  }
+  .bouton--vide:hover {
+    color: var(--blanc);
+    background: var(--nuit);
+    box-shadow: inset 0 0 0 2px var(--nuit);
+  }
+  .nuit .bouton--vide:hover {
+    color: var(--nuit);
+    background: var(--blanc);
+    box-shadow: none;
+  }
+  .bouton:hover .va,
+  .lien:hover .va {
+    transform: translateX(4px);
+  }
+}
+.lien {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  min-height: 2.75rem;
+  font: 700 1rem/1.3 var(--titre);
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+.lien svg {
+  flex: none;
+}
+
+/* ─── champs (16 px au moins : l'iPhone ne zoome pas) */
+.champ {
+  display: grid;
+  gap: var(--e2);
+  align-content: start;
+}
+.champ label {
+  font: 700 0.9375rem/1.3 var(--titre);
+}
+.champ input,
+.champ select {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0 var(--e4);
+  font-size: 1.0625rem;
+  background-color: var(--blanc);
+  border: 1.5px solid var(--bord);
+  border-radius: var(--r);
+  appearance: none;
+}
+.champ select {
+  padding-right: 2.75rem;
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2312233f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.875rem center;
+}
+.champ input:focus-visible,
+.champ select:focus-visible {
+  border-color: var(--nuit);
+  outline-offset: 0;
+}
+
+/* ─── pastilles de choix */
+.puce {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  min-height: 2.75rem;
+  padding: var(--e2) var(--e4);
+  font: 600 0.9375rem/1.25 var(--titre);
+  text-align: left;
+  text-decoration: none;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px var(--ligne);
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
+}
+.puce[aria-pressed='true'] {
+  color: var(--blanc);
+  background: var(--nuit);
+  box-shadow: none;
+}
+@media (hover: hover) {
+  .puce:not([aria-pressed='true']):hover {
+    box-shadow: inset 0 0 0 1.5px var(--nuit);
+  }
+}
+
+/* ─── volets (questions, domaines, packs) */
+.volet {
+  border-bottom: 1px solid var(--ligne);
+}
+.volet > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e4);
+  min-height: 4rem;
+  padding-block: var(--e4);
+  font: 700 1.125rem/1.35 var(--titre);
+  list-style: none;
+  cursor: pointer;
+}
+.volet > summary::-webkit-details-marker {
+  display: none;
+}
+.volet > summary > svg:last-child {
+  flex: none;
+  color: var(--orange);
+  transition: transform 0.35s var(--courbe);
+}
+.volet[open] > summary > svg:last-child {
+  transform: rotate(45deg);
+}
+.volet__corps {
+  padding-bottom: var(--e5);
+}
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  .volet::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.35s var(--courbe),
+      content-visibility 0.35s allow-discrete;
+  }
+  .volet[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* ─── bande qui glisse au doigt */
+.glisse {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: start;
+  gap: var(--e4);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  margin-inline: calc(var(--marge) * -1);
+  padding: var(--e1) var(--marge);
+  scroll-padding-inline: var(--marge);
+}
+.glisse::-webkit-scrollbar {
+  display: none;
+}
+.glisse > * {
+  scroll-snap-align: start;
+}
+
+/* ─── passage d'une page à l'autre */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-group(*) {
+  animation-duration: 0.38s;
+  animation-timing-function: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+::view-transition-old(root) {
+  animation-duration: 0.16s;
+}
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  @view-transition {
+    navigation: none;
+  }
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── téléphone et tablette : place pour la barre du bas */
+@media (max-width: 63.99rem) {
+  :root {
+    --barre: 4.25rem;
+  }
+  html {
+    scroll-padding-top: 5rem;
+  }
+  body {
+    padding-bottom: calc(var(--barre) + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 40rem) {
+  .bouton--large {
+    width: 100%;
+  }
+}

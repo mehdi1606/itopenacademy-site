@@ -1,0 +1,99 @@
+---
+// Le centre : adresse, horaires, formats, questions.
+// La photo est celle de la ville : aucune image ne doit passer pour les locaux (IMAGES.md, règle 3).
+import Base from '../layouts/Base.astro';
+import Tete from '../components/Tete.astro';
+import Icone from '../components/Icone.astro';
+import IconeWhatsApp from '../components/IconeWhatsApp.astro';
+import Faq from '../components/Faq.astro';
+import { P, T } from '../lib/textes.ts';
+import { CARTE, PAGES } from '../lib/liens.ts';
+import { SITE } from '../lib/site.ts';
+import { whatsappLink } from '../lib/format.ts';
+
+const miettes = [{ label: 'Accueil', href: PAGES.accueil }, { label: 'Le centre' }];
+const visite = whatsappLink(P.site.message_visite);
+---
+
+<Base title={P.meta.centre.title} description={P.meta.centre.description} waMessage={P.site.message_visite} {miettes}>
+  <Tete {miettes} titre="Venez nous voir à Tanger" chapo="Passez poser vos questions, sans engagement." photo="tangerPlace">
+    <a class="bouton bouton--large" href={visite} target="_blank" rel="noopener"><IconeWhatsApp /> Prévoir une visite</a>
+    <p class="petit doux">Photo de la ville de Tanger. Les images du site ne montrent pas nos salles.</p>
+  </Tete>
+
+  <section class="section brume" id="acces" aria-label="Adresse et horaires">
+    <div class="boite acces">
+      <div class="pile">
+        <h2>Adresse</h2>
+        <address>
+          {SITE.adresse.immeuble}<br />
+          {SITE.adresse.rue}<br />
+          {SITE.adresse.etage}, {SITE.ville}
+        </address>
+        <a class="lien" href={CARTE} target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps <Icone nom="dehors" taille={18} /></a>
+      </div>
+      <div class="pile">
+        <h2>Horaires</h2>
+        <p class="gros">Du lundi au samedi<br />de 9 h 30 à 19 h 30</p>
+        <a class="lien" href={PAGES.contact}>Nous contacter <Icone nom="fleche" taille={18} class="va" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="formats" aria-labelledby="t-formats">
+    <div class="boite">
+      <div class="tete">
+        <h2 id="t-formats">À votre rythme</h2>
+      </div>
+      <ul class="formats">
+        {
+          T.formats.map((f) => (
+            <li>
+              <h3>{f.t}</h3>
+              <p class="doux">{f.d}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section faq-s" id="faq" aria-labelledby="t-faq">
+    <div class="boite">
+      <div class="tete">
+        <h2 id="t-faq">Questions fréquentes</h2>
+      </div>
+      <Faq />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .acces {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--e7) var(--e8);
+  }
+  .acces .pile {
+    justify-items: start;
+  }
+  address,
+  .gros {
+    font: 500 var(--t-3) / 1.5 var(--titre);
+  }
+  .formats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 0 var(--e6);
+  }
+  .formats li {
+    display: grid;
+    gap: var(--e1);
+    align-content: start;
+    padding-block: var(--e5);
+    border-top: 4px solid var(--orange);
+  }
+  .faq-s {
+    padding-top: 0;
+  }
+</style>

@@ -1,0 +1,356 @@
+---
+// Entreprises : choisir ses besoins, voir le message se construire, l'envoyer soi-même sur WhatsApp.
+import Base from '../layouts/Base.astro';
+import Tete from '../components/Tete.astro';
+import Icone from '../components/Icone.astro';
+import IconeWhatsApp from '../components/IconeWhatsApp.astro';
+import { P } from '../lib/textes.ts';
+import { PAGES } from '../lib/liens.ts';
+import { domaineDe, domaines } from '../lib/domaines.ts';
+import { dureeLabel, entreprises, formation } from '../lib/data.ts';
+import { iconeDuPole } from '../lib/icones.ts';
+import { fill, whatsappLink } from '../lib/format.ts';
+import { packsEntreprises } from '../lib/packs.ts';
+
+const miettes = [{ label: 'Accueil', href: PAGES.accueil }, { label: 'Entreprises' }];
+const M = entreprises.message;
+const regles = { intro: M.intro, lignes: M.lignes, lieux: M.lieux };
+const jours = (n: number) => `${n} jour${n > 1 ? 's' : ''}`;
+---
+
+<Base title={P.meta.entreprises.title} description={P.meta.entreprises.description} waMessage={M.intro} {miettes} sansAppel>
+  <Tete {miettes} titre="Formez vos équipes à Tanger" chapo="35 formations dans 12 domaines, de la qualité à l’IA. Dans vos locaux ou au centre." photo="salle">
+    <a class="bouton bouton--large" href="#devis">Préparer ma demande <Icone nom="fleche" taille={20} class="va" /></a>
+  </Tete>
+
+  <section class="section brume" id="devis" aria-labelledby="t-devis">
+    <form class="boite devis" id="f-devis" data-regles={JSON.stringify(regles)}>
+      <div class="pile devis__g">
+        <h2 id="t-devis">Votre demande de devis</h2>
+        <fieldset>
+          <legend>1. Vos besoins</legend>
+          <div class="besoins">
+            {
+              domaines('e').map((d) => (
+                <label>
+                  <input type="checkbox" name="besoin" value={d.pole} data-cle={d.cle} />
+                  <Icone nom={iconeDuPole(d.pole)} taille={22} />
+                  <span>{d.court}</span>
+                  <Icone nom="check" taille={20} class="coche" />
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>2. Votre équipe</legend>
+          <div class="infos">
+            <div class="champ">
+              <label for="nb">Personnes à former</label>
+              <input id="nb" name="nombre" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="12" aria-describedby="nb-e" />
+              <p class="erreur petit" id="nb-e" role="alert"></p>
+            </div>
+            <div class="champ">
+              <label for="lieu">Lieu</label>
+              <select id="lieu" name="lieu">
+                {M.lieux.map((l: string) => <option>{l}</option>)}
+              </select>
+            </div>
+            <div class="champ champ--l">
+              <label for="soc">Entreprise (facultatif)</label>
+              <input id="soc" name="entreprise" maxlength="80" autocomplete="organization" />
+            </div>
+          </div>
+        </fieldset>
+      </div>
+      <div class="apercu">
+        <p class="apercu__t">Votre message</p>
+        <output id="bulle" for="nb lieu soc">{M.intro}</output>
+        <p class="erreur petit" id="envoi-e" role="alert"></p>
+        <a class="bouton" id="envoyer" href={whatsappLink(M.intro)} target="_blank" rel="noopener"><IconeWhatsApp /> Ouvrir dans WhatsApp</a>
+        <p class="petit doux">Rien ne part tout seul : vous relisez et vous envoyez. Le site n’enregistre rien.</p>
+      </div>
+    </form>
+  </section>
+
+  <section class="section" aria-labelledby="t-packs">
+    <div class="boite">
+      <div class="tete">
+        <h2 id="t-packs">Cinq packs prêts à discuter</h2>
+        <p class="chapo">Des besoins fréquents, en quelques jours. Durées indicatives, prix sur devis.</p>
+      </div>
+      <ul class="glisse packs" tabindex="0" aria-label="Packs pour les entreprises">
+        {
+          packsEntreprises.map((p) => (
+            <li>
+              <p class="packs__j">{jours(p.total)}</p>
+              <h3>{p.nom}</h3>
+              <p class="doux">{p.pour}</p>
+              <ul>
+                {p.lignes.map((l) => (
+                  <li>
+                    <a href={`${PAGES.formations}${l.fiche.id}/`}>{l.fiche.name}</a>
+                    <span>
+                      {jours(l.jours)}
+                      {l.fois > 1 && `, ${l.fois} groupes`}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <a class="lien" href={whatsappLink(fill(P.packs.message_entreprise, { nom: p.nom }))} target="_blank" rel="noopener">
+                Demander ce pack<span class="cache"> : {p.nom}</span> <Icone nom="fleche" taille={18} class="va" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section catalogue" aria-labelledby="t-cat">
+    <div class="boite cat">
+      <div class="pile cat__fixe">
+        <h2 id="t-cat">Les 35 formations</h2>
+        <p class="chapo">Ouvrez un domaine pour voir ce que vos équipes sauront faire.</p>
+        <p>
+          <a class="lien" href={`${PAGES.formations}?pour=entreprises`}>Les filtrer dans le catalogue <Icone nom="fleche" taille={18} class="va" /></a>
+        </p>
+      </div>
+      <div class="cat__liste">
+        {
+          entreprises.poles.map((p) => (
+            <details class="volet" name="pole">
+              <summary>
+                <span>
+                  {domaineDe({ pub: 'e', pole: p.nom }).court}
+                  <small class="doux">{p.formations.length} formations</small>
+                </span>
+                <Icone nom="plus" taille={24} />
+              </summary>
+              <div class="volet__corps pile">
+                <p>{p.apres}</p>
+                <ul>
+                  {p.formations.map((id) => {
+                    const f = formation(id)!;
+                    return (
+                      <li>
+                        <a href={`${PAGES.formations}${id}/`}>{f.name}</a>
+                        <span>{dureeLabel(f)}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/devis.ts';
+</script>
+
+<style>
+  .devis {
+    display: grid;
+    gap: var(--e6) var(--e8);
+  }
+  .devis__g {
+    gap: var(--e6);
+    min-width: 0;
+  }
+  fieldset {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+  legend {
+    margin-bottom: var(--e4);
+    padding: 0;
+    font: 700 1.25rem/1.3 var(--titre);
+  }
+  .besoins {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: var(--e2);
+  }
+  .besoins label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--e3);
+    min-height: 3.5rem;
+    padding: var(--e2) var(--e5) var(--e2) var(--e4);
+    font: 600 1rem/1.25 var(--titre);
+    background: var(--blanc);
+    border-radius: 10px;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      border-radius 0.35s var(--courbe);
+  }
+  .besoins input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .besoins label :global(svg:first-of-type) {
+    flex: none;
+    color: #c4560f;
+  }
+  .besoins label :global(.coche) {
+    flex: none;
+    margin-left: auto;
+    transform: scale(0);
+    transition: transform 0.35s var(--courbe);
+  }
+  .besoins label:has(:checked) {
+    color: var(--blanc);
+    background: var(--nuit);
+    border-radius: 10px 999px 999px 10px;
+  }
+  .besoins label:has(:checked) :global(svg:first-of-type) {
+    color: var(--orange-clair);
+  }
+  .besoins label:has(:checked) :global(.coche) {
+    transform: none;
+  }
+  .besoins label:has(:focus-visible) {
+    outline: 3px solid var(--orange);
+    outline-offset: 2px;
+  }
+  .infos {
+    display: grid;
+    gap: var(--e4);
+  }
+  .erreur {
+    font-weight: 600;
+    color: #a32312;
+  }
+  .erreur:empty {
+    display: none;
+  }
+  .apercu {
+    display: grid;
+    gap: var(--e4);
+    align-self: start;
+    padding: var(--e5);
+    background: var(--blanc);
+    border-radius: var(--r-grand);
+  }
+  .apercu__t {
+    font: 700 1.125rem/1.3 var(--titre);
+  }
+  output {
+    display: block;
+    min-height: 9rem;
+    padding: var(--e4);
+    line-height: 1.55;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    background: var(--peche);
+    border-radius: 14px 14px 4px 14px;
+  }
+  @media (min-width: 40rem) {
+    .infos {
+      grid-template-columns: 1fr 1fr;
+    }
+    .champ--l {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 64rem) {
+    .devis {
+      grid-template-columns: 1fr 24rem;
+    }
+    .apercu {
+      position: sticky;
+      top: 6.5rem;
+    }
+  }
+
+  .packs {
+    grid-auto-columns: min(21rem, 82vw);
+  }
+  .packs > li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e3);
+    padding: var(--e5);
+    border: 1px solid var(--ligne);
+    border-radius: 14px;
+  }
+  .packs__j {
+    font: 800 2rem/1 var(--titre);
+    letter-spacing: -0.03em;
+    color: #c4560f;
+  }
+  .packs .lien {
+    align-self: start;
+    margin-top: auto;
+  }
+  .packs ul,
+  .cat ul {
+    border-top: 1px solid var(--ligne);
+  }
+  .packs ul li,
+  .cat ul li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e4);
+    border-bottom: 1px solid var(--ligne);
+  }
+  .packs ul a,
+  .cat ul a {
+    padding-block: var(--e3);
+    font-weight: 500;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+  .packs ul a:hover,
+  .cat ul a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--orange);
+    text-underline-offset: 0.3em;
+  }
+  .packs ul span,
+  .cat ul li span {
+    flex: none;
+    max-width: 45%;
+    font: 600 0.9375rem/1.3 var(--titre);
+    text-align: right;
+  }
+  .catalogue {
+    padding-top: 0;
+  }
+  .cat {
+    display: grid;
+    gap: var(--e6) var(--e8);
+  }
+  .cat__liste {
+    border-top: 1px solid var(--ligne);
+  }
+  summary small {
+    display: block;
+    font: 500 0.9375rem/1.4 var(--texte);
+  }
+  @media (min-width: 64rem) {
+    .cat {
+      grid-template-columns: 1fr 1.5fr;
+    }
+    .cat__fixe {
+      position: sticky;
+      top: 8rem;
+      align-self: start;
+    }
+  }
+</style>

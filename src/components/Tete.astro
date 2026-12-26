@@ -1,0 +1,97 @@
+---
+// Haut d'une page intérieure : fil d'Ariane, titre, une phrase, et une photo en forme de D si elle est utile.
+import PhotoD from './PhotoD.astro';
+import type { Miette } from '../lib/miettes.ts';
+
+interface Props {
+  miettes: Miette[];
+  titre: string;
+  chapo?: string;
+  photo?: string;
+}
+const { miettes, titre, chapo, photo } = Astro.props;
+---
+
+<div class="boite tete-page" data-photo={photo ? '' : undefined}>
+  <div class="tete-page__txt">
+    <nav aria-label="Fil d’Ariane">
+      <ol>
+        {
+          miettes.map((m) => (
+            <li>{m.href ? <a href={m.href}>{m.label}</a> : <span aria-current="page">{m.label}</span>}</li>
+          ))
+        }
+      </ol>
+    </nav>
+    <h1><span class="nom">{titre}</span></h1>
+    {chapo && <p class="chapo">{chapo}</p>}
+    <slot />
+  </div>
+  {photo && <PhotoD photo={photo} priorite forme="16 / 11" sizes="(min-width: 64rem) 600px, calc(100vw - 40px)" />}
+</div>
+
+<style>
+  .tete-page {
+    padding-block: clamp(1.25rem, 0.75rem + 1.6vw, 2.5rem) clamp(2.5rem, 1.6rem + 3vw, 4.5rem);
+  }
+  .tete-page__txt {
+    display: grid;
+    gap: var(--e4);
+    justify-items: start;
+    align-content: center;
+  }
+  h1 {
+    max-width: 18ch;
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+  }
+  .nom {
+    display: inline-block;
+    view-transition-name: titre;
+  }
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 0.9375rem;
+    color: var(--doux);
+  }
+  li {
+    display: flex;
+    align-items: center;
+  }
+  li + li::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    margin-inline: var(--e3);
+    background: var(--orange);
+    border-radius: 50%;
+  }
+  li a {
+    padding-block: var(--e3);
+    text-decoration: none;
+  }
+  li a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  @media (min-width: 64rem) {
+    .tete-page[data-photo] {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: var(--e8);
+      align-items: center;
+    }
+  }
+  @media (max-width: 40rem) {
+    /* Le titre juste dessous dit déjà où l'on est. */
+    li:has([aria-current]) {
+      display: none;
+    }
+  }
+  @media (max-width: 63.99rem) {
+    .tete-page[data-photo] {
+      display: grid;
+      gap: var(--e6);
+    }
+  }
+</style>

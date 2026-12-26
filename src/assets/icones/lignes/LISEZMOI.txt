@@ -1,0 +1,2 @@
+Icônes dessinées pour IT Open Academy. Grille 24, trait 2 à bouts carrés, une « lampe » pleine.
+Après un changement : node scripts/icones.mjs

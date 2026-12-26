@@ -1,0 +1,238 @@
+---
+// Un parcours : les étapes reliées par une ligne, jusqu'au projet final.
+import Base from '../../layouts/Base.astro';
+import Tete from '../../components/Tete.astro';
+import Icone from '../../components/Icone.astro';
+import IconeWhatsApp from '../../components/IconeWhatsApp.astro';
+import type { Miette } from '../../lib/miettes.ts';
+import { P } from '../../lib/textes.ts';
+import { PAGES } from '../../lib/liens.ts';
+import { fill, whatsappLink } from '../../lib/format.ts';
+import { formation, parcours, type Parcours } from '../../lib/data.ts';
+
+export const getStaticPaths = () => parcours.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+interface Props {
+  p: Parcours;
+}
+const { p } = Astro.props;
+const L = P.parcours.pages[p.id as keyof typeof P.parcours.pages];
+const PHOTOS: Record<string, string> = { dev: 'code', media: 'tournage', data: 'tabletteGraphiques', it: 'reseau' };
+const etapes = p.formations.map((x) => ({ h: x.h, f: formation(x.id)! }));
+const message = fill(P.parcours.message, { nom: p.nom });
+const wa = whatsappLink(message);
+const miettes: Miette[] = [{ label: 'Accueil', href: PAGES.accueil }, { label: 'Parcours', href: PAGES.parcours }, { label: p.nom }];
+const long = fill(P.meta.modeles.parcours.title, { nom: p.nom, heures: p.total });
+const title = long.length <= 60 ? long : fill(P.meta.modeles.parcours.title_court, { nom: p.nom, heures: p.total });
+const description = fill(P.meta.modeles.parcours.description, { nom: p.nom, heures: p.total });
+const autres = parcours.filter((x) => x.id !== p.id);
+---
+
+<Base {title} {description} waMessage={message} {miettes}>
+  <Tete {miettes} titre={p.nom} chapo={`${p.total} h, ${etapes.length} formations et un projet à montrer.`} photo={PHOTOS[p.id]!}>
+    <a class="bouton bouton--large" href={wa} target="_blank" rel="noopener"><IconeWhatsApp /> Demander ce parcours</a>
+  </Tete>
+
+  <section class="section brume" aria-labelledby="t-etapes">
+    <div class="boite deux">
+      <div class="pile deux__fixe">
+        <h2 id="t-etapes">Étape par étape</h2>
+        <p class="chapo">{L.intro}</p>
+      </div>
+      <ol class="chemin">
+        {
+          etapes.map(({ f, h }) => (
+            <li>
+              <a data-morphe href={`${PAGES.formations}${f.id}/`}>
+                <span class="chemin__t">
+                  <h3>
+                    <span data-titre>{f.name}</span>
+                  </h3>
+                  <b>{h}&nbsp;h</b>
+                </span>
+                <span class="doux">{f.txt}</span>
+                <span class="lien">
+                  Voir la formation <Icone nom="fleche" taille={18} class="va" />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+        <li class="chemin__fin">
+          <h3>Votre projet final</h3>
+          <p>{p.sortie}</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="t-savoir">
+    <div class="boite deux">
+      <h2 id="t-savoir">Bon à savoir</h2>
+      <div class="pile">
+        <p class="chapo">{L.precision}</p>
+        <p class="doux">Durée indicative. Le centre vous confirme le programme, le planning et le prix. Vous recevez une attestation de formation IT Open Academy.</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="boite autres" aria-label="Les autres parcours">
+    <ul>
+      {
+        autres.map((x) => (
+          <li>
+            <a href={`${PAGES.parcours}${x.slug}/`}>
+              <span>
+                <b>{x.nom}</b>
+                <small class="doux">{x.total} h</small>
+              </span>
+              <Icone nom="fleche" taille={20} class="va" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</Base>
+
+<style>
+  .deux {
+    display: grid;
+    gap: var(--e6) var(--e8);
+  }
+  @media (min-width: 64rem) {
+    .deux {
+      grid-template-columns: 1fr 1.35fr;
+    }
+    .deux__fixe {
+      position: sticky;
+      top: 8rem;
+      align-self: start;
+    }
+  }
+  .chemin {
+    --l: 1.0625rem;
+    position: relative;
+    display: grid;
+    gap: var(--e4);
+    padding-left: 3.5rem;
+    view-timeline: --ch block;
+  }
+  .chemin::before,
+  .chemin::after {
+    content: '';
+    position: absolute;
+    top: 2.25rem;
+    bottom: 3.5rem;
+    left: calc(var(--l) - 2px);
+    width: 4px;
+    background: #cddaea;
+    border-radius: 2px;
+  }
+  .chemin::after {
+    background: var(--orange);
+    transform-origin: 50% 0;
+  }
+  .chemin li {
+    position: relative;
+  }
+  .chemin li::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: 1.75rem;
+    left: calc(-3.5rem + var(--l) - 0.6875rem);
+    width: 1.375rem;
+    height: 1.375rem;
+    background: var(--nuit);
+    border: 4px solid var(--brume);
+    border-radius: 50%;
+  }
+  .chemin .chemin__fin::before {
+    top: 1.375rem;
+    left: calc(-3.5rem + var(--l) - 1.0625rem);
+    width: 2.125rem;
+    height: 2.125rem;
+    background: var(--brume);
+    border: 8px solid var(--orange);
+  }
+  .chemin a {
+    display: grid;
+    gap: var(--e2);
+    padding: var(--e5);
+    text-decoration: none;
+    background: var(--blanc);
+    border: 1px solid transparent;
+    border-radius: 14px;
+    transition: border-color 0.2s;
+  }
+  .chemin a:hover {
+    border-color: var(--nuit);
+  }
+  .chemin a:hover :global(.va),
+  .autres a:hover :global(.va) {
+    transform: translateX(4px);
+  }
+  .chemin__t {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--e4);
+  }
+  .chemin__t h3 span {
+    display: inline-block;
+  }
+  .chemin__t b {
+    font: 700 1.25rem/1 var(--titre);
+    white-space: nowrap;
+  }
+  .chemin__fin {
+    display: grid;
+    gap: var(--e2);
+    padding: var(--e5) var(--e7) var(--e5) var(--e5);
+    background: var(--orange);
+    border-radius: 14px 999px 999px 14px;
+  }
+  .chemin__fin p {
+    font-weight: 500;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .chemin::after {
+        animation: descend linear both;
+        animation-timeline: --ch;
+        animation-range: entry 80% exit 5%;
+      }
+    }
+  }
+  @keyframes descend {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  .autres {
+    padding-bottom: var(--section);
+  }
+  .autres ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 0 var(--e5);
+    border-top: 1px solid var(--ligne);
+  }
+  .autres a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e4);
+    min-height: 5rem;
+    padding-block: var(--e3);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ligne);
+  }
+  .autres b,
+  .autres small {
+    display: block;
+  }
+  .autres b {
+    font: 700 1.125rem/1.35 var(--titre);
+  }
+</style>

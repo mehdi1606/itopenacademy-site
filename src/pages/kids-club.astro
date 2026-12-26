@@ -1,0 +1,21 @@
+---
+// Kids Club : seulement les faits confirmés. Aucune photo d'enfant (IMAGES.md, règle 5).
+import Base from '../layouts/Base.astro';
+import Tete from '../components/Tete.astro';
+import ADemander from '../components/ADemander.astro';
+import IconeWhatsApp from '../components/IconeWhatsApp.astro';
+import { P } from '../lib/textes.ts';
+import { PAGES } from '../lib/liens.ts';
+import { whatsappLink } from '../lib/format.ts';
+import { languesKids } from '../lib/data.ts';
+
+const L = P.kids;
+const miettes = [{ label: 'Accueil', href: PAGES.accueil }, { label: 'Kids Club' }];
+---
+
+<Base title={P.meta.kids.title} description={P.meta.kids.description} waMessage={L.message} {miettes} sansAppel>
+  <Tete {miettes} titre="Le Kids Club" chapo="IT Open Academy a aussi un club pour les enfants. Âges, activités et horaires se demandent au centre.">
+    <a class="bouton bouton--large" href={whatsappLink(L.message)} target="_blank" rel="noopener"><IconeWhatsApp /> Demander le programme</a>
+  </Tete>
+  <ADemander titre="À demander avant d’inscrire votre enfant" questions={languesKids.kids.a_demander} />
+</Base>

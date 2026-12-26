@@ -1,0 +1,181 @@
+[
+  {
+    "id": "ccna-200-301",
+    "nom_officiel": "Cisco Certified Network Associate (CCNA) — examen « Implementing and Administering Cisco Solutions (200-301 CCNA) »",
+    "code_examen": "200-301 CCNA",
+    "organisme": "Cisco",
+    "statut": "modifié",
+    "pour_qui": "Pour les professionnels de l’informatique de niveau débutant à intermédiaire qui veulent se spécialiser dans les réseaux, la sécurité ou l’automatisation.",
+    "prerequis_officiels": "Aucun prérequis officiel.",
+    "lien_officiel": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html",
+    "date_verification": "2026-12-22",
+    "formations": [
+      "reseaux-cisco-ccna",
+      "e-reseaux-cisco-ccna"
+    ],
+    "libelle": "Préparation à la certification Cisco CCNA (examen 200-301)",
+    "note": "Le code 200-301 reste valable, mais Cisco annonce une nouvelle version de l’examen : la v1.1 peut être passée jusqu’au 2 février 2027, la v2.0 (même code 200-301) à partir du 3 février 2027, avec un programme différent (routage IP, commutation et accès réseau, services réseau et sécurité, infrastructure et connectivité, IA, exploitation et gestion du réseau). Le programme du cours (ITN, SRWE, ENSA) correspond à la v1.1 : [À CONFIRMER] quelle version le centre prépare après le 2 février 2027. Certification valable 3 ans selon Cisco.",
+    "alerte": "Cisco change cet examen : la version actuelle (v1.1) se passe jusqu’au 2 février 2027, la version 2.0 à partir du 3 février 2027. Demandez au centre quelle version il prépare.",
+    "publier": true
+  },
+  {
+    "id": "itil-4-foundation",
+    "nom_officiel": "ITIL 4 Foundation",
+    "code_examen": "Aucun code d’examen publié par l’organisme",
+    "organisme": "PeopleCert (propriétaire d’ITIL, ex-AXELOS)",
+    "statut": "modifié",
+    "pour_qui": "Pour toute personne, à n’importe quelle étape de sa carrière, qui veut comprendre les bases de la gestion des services informatiques.",
+    "prerequis_officiels": "Aucun prérequis indiqué sur la page officielle.",
+    "lien_officiel": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-foundation-2565",
+    "date_verification": "2026-12-22",
+    "formations": [
+      "itil-4-foundation",
+      "e-itil-4-foundation"
+    ],
+    "libelle": "Préparation à la certification ITIL 4 Foundation",
+    "note": "ITIL 4 Foundation est toujours proposé, mais PeopleCert a lancé ITIL (Version 5), avec un nouvel examen « ITIL Foundation (Version 5) ». Les deux versions coexistent ; PeopleCert indique que le plan actuel est de retirer tous les modules ITIL 4 le 31 décembre 2027 (FAQ : https://www.peoplecert.org/help-and-support/faq-itil). [À CONFIRMER] si le centre garde ITIL 4 ou passe à la Version 5. Renouvellement tous les 3 ans selon PeopleCert.",
+    "alerte": "PeopleCert a lancé ITIL (Version 5) et prévoit de retirer ITIL 4 le 31 décembre 2027. Demandez au centre quelle version il prépare.",
+    "publier": true
+  },
+  {
+    "id": "servicenow-csa",
+    "nom_officiel": "ServiceNow Certified System Administrator (CSA)",
+    "code_examen": "CSA",
+    "organisme": "ServiceNow",
+    "statut": "en vigueur",
+    "pour_qui": "Pour les personnes qui administrent ou vont administrer une instance ServiceNow.",
+    "prerequis_officiels": "Aucun prérequis obligatoire. ServiceNow recommande le cours « ServiceNow Administration Fundamentals » et trois à six mois de pratique.",
+    "lien_officiel": "https://learning.servicenow.com/lxp/en/now-platform/certified-system-administrator-csa?id=learning_content_prev&course_id=bc49278a47f8b21019dfe23c326d4390",
+    "date_verification": "2026-12-22",
+    "formations": [
+      "servicenow-administration",
+      "e-servicenow-administration"
+    ],
+    "libelle": "Préparation à la certification ServiceNow Certified System Administrator (CSA)",
+    "note": "Nom et sigle confirmés sur ServiceNow University (page de la certification et « CSA Mainline Exam Blueprint »). Le contenu détaillé des pages officielles ne s’est pas chargé lors du contrôle automatique : les prérequis et le public viennent des extraits de ces pages officielles affichés par le moteur de recherche, à relire à la main [À CONFIRMER]. La page servicenow.com/services/training-and-certification a refusé l’accès (erreur 403).",
+    "controle": "partiel",
+    "publier": true
+  },
+  {
+    "id": "servicenow-cad",
+    "nom_officiel": "ServiceNow Certified Application Developer (CAD)",
+    "code_examen": "CAD",
+    "organisme": "ServiceNow",
+    "statut": "en vigueur",
+    "pour_qui": "Pour les développeurs qui créent des applications sur la plateforme ServiceNow.",
+    "prerequis_officiels": "Aucun prérequis obligatoire. ServiceNow recommande ses cours de développement et environ six mois de pratique.",
+    "lien_officiel": "https://learning.servicenow.com/lxp/en/app-engine/certified-application-developer-cad?id=learning_content_prev&course_id=ebca23cd47bc3e9076e07884f16d43a0",
+    "date_verification": "2026-12-22",
+    "formations": [
+      "servicenow-developpeur"
+    ],
+    "libelle": "Préparation à la certification ServiceNow Certified Application Developer (CAD)",
+    "note": "Nom et sigle confirmés sur ServiceNow University. Le contenu détaillé de la page officielle ne s’est pas chargé lors du contrôle automatique : les prérequis et le public viennent des extraits de pages officielles affichés par le moteur de recherche, à relire à la main [À CONFIRMER]. La certification CSA n’est pas exigée avant le CAD d’après ces extraits [À CONFIRMER].",
+    "controle": "partiel",
+    "publier": true
+  },
+  {
+    "id": "power-bi-pl-300",
+    "nom_officiel": "Microsoft Certified: Power BI Data Analyst Associate",
+    "code_examen": "PL-300",
+    "organisme": "Microsoft",
+    "statut": "en vigueur",
+    "pour_qui": "Pour les analystes de données qui préparent, modélisent et présentent des données avec Power BI.",
+    "prerequis_officiels": "Aucun prérequis obligatoire ; Microsoft attend une bonne maîtrise de Power Query et du langage DAX.",
+    "lien_officiel": "https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/",
+    "date_verification": "2026-12-22",
+    "formations": [
+      "data-visualisation"
+    ],
+    "libelle": "Préparation à la certification Microsoft Power BI Data Analyst Associate (examen PL-300)",
+    "note": "Aucun retrait annoncé sur la page officielle (consultée le 22 décembre 2026). La certification se renouvelle tous les 12 mois selon Microsoft. Le cours couvre aussi Python et VBA, qui ne font pas partie de l’examen PL-300.",
+    "publier": true
+  },
+  {
+    "id": "mos",
+    "nom_officiel": "Microsoft Office Specialist: Associate (Microsoft 365 Apps)",
+    "code_examen": "MO-110 (Word), MO-210 (Excel), MO-310 (PowerPoint)",
+    "organisme": "Microsoft (examens passés via Certiport)",
+    "statut": "en vigueur",
+    "pour_qui": "Pour les utilisateurs de bureautique qui veulent prouver leur maîtrise de Word, Excel et PowerPoint.",
+    "prerequis_officiels": "Aucun prérequis indiqué. Pour obtenir le titre « Associate », il faut réussir trois examens dans trois logiciels différents, dont au moins un en version Microsoft 365 Apps.",
+    "lien_officiel": "https://learn.microsoft.com/en-us/credentials/certifications/microsoft-office-specialist-associate-m365-apps/",
+    "date_verification": "2026-12-22",
+    "formations": [
+      "word-excel-powerpoint"
+    ],
+    "libelle": "Préparation aux examens Microsoft Office Specialist (MOS) Word, Excel et PowerPoint",
+    "note": "Le catalogue écrit seulement « MOS (Microsoft Office Specialist) » sans version ni code. Les examens actuels sont MO-110, MO-210 et MO-310 (Microsoft 365 Apps) ; les versions Office 2019 (MO-100, MO-200, MO-300) sont encore listées comme valables pour le titre. [À CONFIRMER] quelle version le centre prépare. Aucune date de retrait affichée. Page Certiport : https://certiport.pearsonvue.com/Certifications/Microsoft/MOS/Overview",
+    "publier": true
+  },
+  {
+    "id": "salesforce-administrator",
+    "nom_officiel": "Salesforce Certified Platform Administrator",
+    "code_examen": "Aucun code d’examen confirmé sur le site officiel",
+    "organisme": "Salesforce",
+    "statut": "modifié",
+    "pour_qui": "Pour les personnes qui configurent et gèrent Salesforce au quotidien, avec idéalement six mois de pratique comme administrateur.",
+    "prerequis_officiels": "Aucun prérequis officiel ; Salesforce conseille au moins six mois d’expérience comme administrateur de la plateforme.",
+    "lien_officiel": "https://trailhead.salesforce.com/en/credentials/administrator",
+    "date_verification": "2026-12-22",
+    "formations": [
+      "salesforce-administrator"
+    ],
+    "libelle": "Préparation à la certification Salesforce Certified Platform Administrator",
+    "note": "NOM CHANGÉ : la page officielle s’intitule désormais « Salesforce Certified Platform Administrator » ; le catalogue écrit encore « Salesforce Administrator » (ancien nom « Salesforce Certified Administrator »). La date du changement de nom n’a pas pu être lue sur le site officiel. Le programme de l’examen a été mis à jour (nouvelle partie Agentforce) d’après le blog officiel Salesforce Admins, non accessible lors du contrôle (erreur 403) [À CONFIRMER]. Le code « Plat-Admn-201 » apparaît seulement dans une adresse de trailheadacademy.salesforce.com [À CONFIRMER]. Le guide d’examen (help.salesforce.com, article 005298966) ne s’est pas chargé ; prérequis lus dans l’extrait officiel affiché par le moteur de recherche.",
+    "alerte": "Salesforce a changé le nom de cette certification, auparavant « Salesforce Certified Administrator », et a mis à jour le programme de l’examen.",
+    "controle": "partiel",
+    "publier": true
+  },
+  {
+    "id": "meta-digital-marketing-associate",
+    "nom_officiel": "Meta Certified Digital Marketing Associate (en français sur le site : « Associé·e en marketing digital certifié·e Meta »)",
+    "code_examen": "100-101",
+    "organisme": "Meta (Meta Blueprint)",
+    "statut": "en vigueur",
+    "pour_qui": "Pour les débutants en marketing, les étudiants, les personnes en recherche d’emploi ou en reconversion.",
+    "prerequis_officiels": "Aucun prérequis indiqué ; Meta propose des ressources gratuites et un examen blanc pour se préparer.",
+    "lien_officiel": "https://www.facebook.com/business/learn/certification/exams/100-101-exam",
+    "date_verification": "2026-12-22",
+    "formations": [
+      "meta-ads"
+    ],
+    "libelle": "Préparation à la certification Meta Certified Digital Marketing Associate (examen 100-101)",
+    "note": "Toujours dans la liste officielle des certifications Meta (niveau débutant), aucun retrait annoncé. Certification valable 24 mois selon Meta. Nom anglais relu par le vérificateur de faits sur la page officielle.",
+    "publier": true
+  },
+  {
+    "id": "google-ads",
+    "nom_officiel": "Certifications Google Ads (Google Ads Search, Google Ads Display, Google Ads Video, Shopping ads, Google Ads Apps, entre autres)",
+    "code_examen": "Aucun code d’examen (évaluations en ligne sur Skillshop)",
+    "organisme": "Google (Skillshop)",
+    "statut": "en vigueur",
+    "pour_qui": "Pour les personnes qui créent et gèrent des campagnes Google Ads et veulent faire reconnaître leurs compétences.",
+    "prerequis_officiels": "Un compte Skillshop est nécessaire ; Google recommande d’avoir une expérience pratique de Google Ads.",
+    "lien_officiel": "https://skillshop.withgoogle.com/",
+    "date_verification": "2026-12-22",
+    "formations": [
+      "tiktok-google-ads"
+    ],
+    "libelle": "Préparation aux certifications Google Ads",
+    "note": "Le catalogue ne dit pas quelle certification Google Ads est préparée : [À CONFIRMER] (Search, Display, Video, Shopping, Apps, Measurement…). La liste complète du catalogue Skillshop n’a pas pu être lue en direct ; les noms cités viennent de l’aide officielle Google Ads (https://support.google.com/google-ads/answer/9702955). Chaque certification est valable un an et se passe en ligne (note minimale de 80 %, 75 minutes) selon cette page. La partie TikTok Ads du cours ne prépare à aucune certification citée dans le catalogue.",
+    "publier": true
+  },
+  {
+    "id": "lean-six-sigma-yellow-green-belt",
+    "nom_officiel": "Lean Six Sigma Yellow Belt / Green Belt",
+    "code_examen": "Aucun code d’examen confirmé",
+    "organisme": "Aucun organisme certificateur nommé dans le catalogue",
+    "statut": "non vérifié",
+    "pour_qui": "Pour les équipes d’entreprise qui participent à des projets d’amélioration continue ou qui les pilotent.",
+    "prerequis_officiels": "Non précisés : ils dépendent de l’organisme certificateur.",
+    "lien_officiel": "",
+    "date_verification": "2026-12-22",
+    "formations": [
+      "e-lean-six-sigma"
+    ],
+    "libelle": "Préparation Lean Six Sigma : Yellow Belt ou Green Belt",
+    "note": "[À CONFIRMER] Organisme, examen, nom officiel et prérequis. Il n’existe pas d’organisme unique pour Lean Six Sigma et le catalogue écrit seulement « Yellow Belt ou Green Belt ». Rien n’a donc pu être vérifié sur un site officiel. À demander au propriétaire : quel organisme, quel examen, et s’il s’agit d’une préparation à un examen externe ou d’une simple attestation interne. Ne pas publier de lien ni de nom d’organisme avant sa réponse.",
+    "publier": false
+  }
+]

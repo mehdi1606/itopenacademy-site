@@ -1,0 +1,39 @@
+{
+  "langues": {
+    "confirme": [
+      "IT Open Academy propose des cours d’anglais, d’espagnol et de français.",
+      "Les cours s’adressent à tous les niveaux.",
+      "Ces cours n’ont pas encore de fiche détaillée sur ce site : demandez le programme au centre.",
+      "Ils ne sont pas comptés dans les 75 formations du catalogue."
+    ],
+    "items": [
+      { "id": "anglais", "nom": "Anglais" },
+      { "id": "espagnol", "nom": "Espagnol" },
+      { "id": "francais", "nom": "Français" }
+    ],
+    "a_demander": [
+      "Comment le centre évalue votre niveau de départ.",
+      "La durée du cours et le nombre d’heures par semaine.",
+      "Les horaires possibles : journée, soir ou week-end.",
+      "Si le cours se fait en groupe ou seul avec le formateur.",
+      "Le prix et la prochaine date de démarrage."
+    ]
+  },
+  "kids": {
+    "confirme": [
+      "IT Open Academy a un Kids Club, pour les enfants.",
+      "Le Kids Club n’a pas encore de fiche détaillée sur ce site : demandez le programme au centre.",
+      "Il n’est pas compté dans les 75 formations du catalogue."
+    ],
+    "items": [
+      { "id": "kids-club", "nom": "Kids Club" }
+    ],
+    "a_demander": [
+      "À partir de quel âge, et jusqu’à quel âge.",
+      "Les activités proposées en ce moment.",
+      "Les jours et les horaires.",
+      "Le nombre d’enfants par groupe et qui les encadre.",
+      "Le prix et la façon d’inscrire votre enfant."
+    ]
+  }
+}

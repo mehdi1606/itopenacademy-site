@@ -1,0 +1,238 @@
+---
+// Orientation : deux chemins. « Une compétence » mène à une formation en deux choix ;
+// « Un métier » pose cinq questions et propose un parcours. Rien n'est enregistré.
+import Base from '../layouts/Base.astro';
+import Tete from '../components/Tete.astro';
+import Icone from '../components/Icone.astro';
+import Icone3D from '../components/Icone3D.astro';
+import { P, T } from '../lib/textes.ts';
+import { PAGES } from '../lib/liens.ts';
+import { dureeLabel, formation, parcours, resultatDe } from '../lib/data.ts';
+import { iconeDe } from '../lib/icones.ts';
+import { fill, whatsappLink } from '../lib/format.ts';
+
+const miettes = [{ label: 'Accueil', href: PAGES.accueil }, { label: 'Trouver ma formation' }];
+const O = P.orientation;
+const ICONES: Record<number, string> = { 1: 'file-spreadsheet', 2: 'languages', 3: 'palette', 4: 'megaphone', 5: 'code-xml', 6: 'chart-column', 7: 'network', 8: 'bot' };
+const ids = [...new Set(O.besoins.flatMap((b) => b.choix.flatMap((c) => ('ids' in c && c.ids ? c.ids : []))))];
+const donnees = {
+  besoins: O.besoins.map((b) => ({
+    n: b.n,
+    q: b.q,
+    choix: b.choix.map((c) => ({ t: c.t, ids: 'ids' in c ? c.ids : undefined, page: 'page' in c ? PAGES.langues : undefined })),
+  })),
+  fiches: Object.fromEntries(
+    ids.map((id) => {
+      const f = formation(id)!;
+      return [
+        id,
+        {
+          nom: f.name,
+          txt: resultatDe(f) ?? f.txt,
+          faits: [dureeLabel(f), f.niv ?? ''].filter(Boolean),
+          pre: f.pre && !/^aucun/i.test(f.pre) ? f.pre : '',
+          i: iconeDe(f),
+          url: `${PAGES.formations}${id}/`,
+          wa: whatsappLink(fill(O.message, { nom: f.name })),
+        },
+      ];
+    }),
+  ),
+  quiz: T.quiz.questions,
+  parcours: Object.fromEntries(
+    parcours.map((p) => [
+      p.id,
+      {
+        nom: p.nom,
+        txt: T.quiz.results[p.id as keyof typeof T.quiz.results].txt,
+        faits: [`${p.total}\u00a0h`, `${p.formations.length} formations`],
+        url: `${PAGES.parcours}${p.slug}/`,
+        wa: whatsappLink(fill(P.parcours.message, { nom: p.nom })),
+      },
+    ]),
+  ),
+};
+---
+
+<Base title={P.meta.orientation.title} description={P.meta.orientation.description} {miettes}>
+  <Tete {miettes} titre="Trouvez la formation qui vous va" chapo="Quelques questions, sans note et sans inscription." />
+  <div class="boite">
+    <section class="guide" id="guide" aria-label="Orientation">
+      <div class="guide__haut">
+        <button type="button" class="lien" data-retour hidden><Icone nom="fleche" taille={18} class="tourne" /> Retour</button>
+        <div class="avance" aria-hidden="true"><span></span></div>
+      </div>
+      <div class="scene" id="scene" tabindex="-1">
+        <h2>Que cherchez-vous ?</h2>
+        <ul class="choix choix--deux">
+          <li>
+            <button type="button" data-mode="besoin">
+              <Icone3D nom="clipboard-check" taille={72} />
+              <span><b>Une compétence précise</b><small>Deux choix, puis une formation</small></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-mode="metier">
+              <Icone3D nom="route" taille={72} />
+              <span><b>Un nouveau métier</b><small>Cinq questions, puis un parcours</small></span>
+            </button>
+          </li>
+        </ul>
+      </div>
+      <template id="t-envies">
+        <h2>Qu’est-ce qui vous attire ?</h2>
+        <ul class="choix">
+          {
+            O.besoins.map((b) => (
+              <li>
+                <button type="button" data-besoin={b.n}>
+                  <Icone3D nom={ICONES[b.n]!} taille={64} />
+                  <span>
+                    <b>{b.t}</b>
+                  </span>
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+      </template>
+      <noscript>
+        <p>Ce guide a besoin de JavaScript. Vous pouvez <a href={PAGES.formations}>parcourir les formations</a> ou nous écrire sur WhatsApp.</p>
+      </noscript>
+    </section>
+    <p class="ou doux">Vous préférez en parler ? Écrivez-nous, le centre vous conseille.</p>
+  </div>
+  <script type="application/json" id="d-guide" is:inline set:html={JSON.stringify(donnees).replace(/</g, '\\u003c')} />
+</Base>
+
+<script>
+  import '../scripts/orientation.ts';
+</script>
+
+<style is:global>
+  .guide {
+    display: grid;
+    gap: var(--e6);
+    align-content: start;
+    min-height: 32rem;
+    padding: clamp(1.25rem, 0.4rem + 3.4vw, 3.5rem);
+    background: var(--brume);
+    border-radius: var(--r-grand);
+  }
+  .guide__haut {
+    display: flex;
+    align-items: center;
+    gap: var(--e5);
+    min-height: 2.75rem;
+  }
+  .guide .tourne {
+    rotate: 180deg;
+  }
+  .avance {
+    flex: 1;
+    height: 8px;
+    overflow: hidden;
+    background: #cddaea;
+    border-radius: 4px 999px 999px 4px;
+  }
+  .avance span {
+    display: block;
+    height: 100%;
+    background: var(--orange);
+    border-radius: inherit;
+    transform: scaleX(var(--p, 0.04));
+    transform-origin: 0 50%;
+    transition: transform 0.6s var(--courbe);
+  }
+  .scene {
+    display: grid;
+    gap: var(--e6);
+    align-content: start;
+    outline: none;
+  }
+  .scene[data-entre] {
+    animation: entre 0.45s var(--courbe) both;
+  }
+  .scene[data-entre='arriere'] {
+    --dx: -32px;
+  }
+  @keyframes entre {
+    from {
+      opacity: 0;
+      transform: translateX(var(--dx, 32px));
+    }
+  }
+  .choix {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: var(--e3);
+  }
+  .choix button,
+  .choix a {
+    display: flex;
+    align-items: center;
+    gap: var(--e4);
+    width: 100%;
+    height: 100%;
+    min-height: 4.5rem;
+    padding: var(--e4) var(--e5);
+    text-align: left;
+    text-decoration: none;
+    background: var(--blanc);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    transition:
+      border-color 0.2s,
+      transform 0.2s var(--courbe);
+  }
+  .choix button:hover,
+  .choix a:hover {
+    border-color: var(--nuit);
+  }
+  .choix button:active {
+    transform: scale(0.98);
+  }
+  .choix svg {
+    flex: none;
+    color: #c4560f;
+  }
+  .choix b {
+    display: block;
+    font: 700 1.125rem/1.3 var(--titre);
+  }
+  .choix small {
+    font-size: 0.9375rem;
+    color: var(--doux);
+  }
+  .choix--deux button {
+    min-height: 7rem;
+  }
+  .reponse {
+    display: grid;
+    gap: var(--e4);
+    justify-items: start;
+    padding: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+    background: var(--blanc);
+    border-radius: var(--r-grand);
+  }
+  .reponse h3 {
+    font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.028em;
+  }
+  .reponse .faits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e2) var(--e5);
+    font: 700 1.0625rem/1.3 var(--titre);
+  }
+  .scene h2 {
+    font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.5rem);
+  }
+  .scene h4 {
+    font: 700 1.125rem/1.3 var(--titre);
+  }
+  .ou {
+    padding-block: var(--e5) var(--section);
+  }
+</style>

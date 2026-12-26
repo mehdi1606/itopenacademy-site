@@ -1,0 +1,505 @@
+---
+// Accueil : chercher, choisir un domaine, comparer les parcours, former une équipe, venir au centre.
+import Base from '../layouts/Base.astro';
+import Icone from '../components/Icone.astro';
+import Icone3D from '../components/Icone3D.astro';
+import Lecteur from '../components/Lecteur.astro';
+import PhotoD from '../components/PhotoD.astro';
+import BarreParcours from '../components/BarreParcours.astro';
+import Defile from '../components/Defile.astro';
+import Etapes from '../components/Etapes.astro';
+import Faq from '../components/Faq.astro';
+import { P } from '../lib/textes.ts';
+import { CARTE, PAGES } from '../lib/liens.ts';
+import { domaines } from '../lib/domaines.ts';
+import { certifications, dureeLabel, formationsParPole, parcours } from '../lib/data.ts';
+import { iconeDe, iconeDuPole } from '../lib/icones.ts';
+import { courtes } from '../lib/packs.ts';
+import { nombre, prixDe } from '../lib/prix.ts';
+
+const tuiles = [
+  ...domaines('p').map((d) => {
+    const n = formationsParPole('p', d.pole).length;
+    return { t: d.court.replace('e-commerce', 'e\u2060-\u2060commerce'), d: `${n} formation${n > 1 ? 's' : ''}`, i: iconeDuPole(d.pole), href: `${PAGES.formations}?domaine=${d.cle}` };
+  }),
+  { t: 'Langues', d: 'Anglais, espagnol, français', i: 'languages', href: PAGES.langues },
+  { t: 'Kids Club', d: 'Pour les enfants', i: 'smile', href: PAGES.kids },
+];
+const max = Math.max(...parcours.map((p) => p.total));
+const certifs = certifications
+  .filter((c) => c.publier === true)
+  .map((c) => ({ id: c.id, nom: c.nom_officiel.split(' — ')[0]!.replace(/\s*\([^)]{13,}\)/g, '').trim(), org: c.organisme.split(' (')[0]! }));
+---
+
+<Base title={P.meta.accueil.title} description={P.meta.accueil.description}>
+  <section class="heros">
+    <div class="boite heros__grille">
+      <div class="heros__txt">
+        <h1>Formez-vous au numérique, à Tanger.</h1>
+        <p class="chapo">
+          75 formations en petits groupes, pour vous ou pour votre équipe. Beaucoup de pratique, et une attestation à la fin.
+        </p>
+        <button type="button" class="chercher" data-ouvre="recherche">
+          <Icone nom="search" taille={22} />
+          <span>Que voulez-vous apprendre ?</span>
+          <b><Icone nom="fleche" taille={22} class="va" /><span class="cache">Rechercher</span></b>
+        </button>
+        <div class="rang heros__liens">
+          <a class="lien" href={PAGES.orientation}>Aidez-moi à choisir</a>
+          <a class="lien" href={PAGES.entreprises}>Former mon équipe</a>
+        </div>
+      </div>
+      <Lecteur />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="t-domaines">
+    <div class="boite">
+      <h2 id="t-domaines" class="tete">Choisissez votre domaine</h2>
+      <ul class="tuiles">
+        {
+          tuiles.map((t) => (
+            <li>
+              <a href={t.href}>
+                <Icone3D nom={t.i} taille={72} auto />
+                <span>
+                  <b>{t.t}</b>
+                  <small>{t.d}</small>
+                </span>
+                <Icone nom="fleche" taille={20} class="va" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section brume" aria-labelledby="t-parcours">
+    <div class="boite">
+      <div class="tete tete--deux">
+        <h2 id="t-parcours">Quatre parcours, un vrai projet à la fin</h2>
+        <p class="chapo">Plusieurs formations, dans le bon ordre. La longueur montre les heures.</p>
+      </div>
+      <ul class="lignes">
+        {
+          parcours.map((p) => (
+            <li>
+              <a data-morphe href={`${PAGES.parcours}${p.slug}/`}>
+                <h3>
+                  <span data-titre>{p.nom}</span>
+                </h3>
+                <span class="lignes__h">
+                  {p.total}&nbsp;h <Icone nom="fleche" taille={20} class="va" />
+                </span>
+              </a>
+              <BarreParcours {p} {max} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="t-courtes">
+    <div class="boite">
+      <div class="tete tete--deux">
+        <h2 id="t-courtes">Des formations courtes, avec leur prix</h2>
+        <a class="lien" href={PAGES.packs}>Voir aussi les packs <Icone nom="fleche" taille={18} class="va" /></a>
+      </div>
+      <ul class="glisse courtes" tabindex="0" aria-label="Formations courtes">
+        {
+          courtes.map((f) => (
+            <li>
+              <a href={`${PAGES.formations}${f.id}/`} data-morphe>
+                <Icone3D nom={iconeDe(f)} taille={64} />
+                <h3>
+                  <span data-titre>{f.name}</span>
+                </h3>
+                <p class="doux">
+                  {dureeLabel(f)}, {f.niv?.toLowerCase()}
+                </p>
+                <p class="prix">
+                  <small>À partir de</small>
+                  {nombre(prixDe(f.id)!)} DH
+                </p>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="petit doux">{P.site.prix.note}</p>
+    </div>
+  </section>
+
+  <section class="section nuit" aria-labelledby="t-equipe">
+    <div class="boite equipe">
+      <PhotoD photo="usine" forme="1.15" />
+      <div class="pile">
+        <h2 id="t-equipe">Formez votre équipe, sur place ou au centre</h2>
+        <p class="chapo">35 formations dans 12 domaines, adaptées à vos machines, à vos outils et à vos horaires.</p>
+        <ul class="equipe__liste">
+          {
+            domaines('e').map((d) => (
+              <li>
+                <a href={`${PAGES.entreprises}?besoin=${d.cle}#devis`}>{d.court}</a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="rang">
+          <a class="bouton bouton--large" href={PAGES.entreprises}>
+            Préparer une demande de devis <Icone nom="fleche" taille={20} class="va" />
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="t-etapes">
+    <div class="boite">
+      <h2 id="t-etapes" class="tete">Commencer est simple</h2>
+      <Etapes />
+    </div>
+  </section>
+
+  <section class="section brume" aria-labelledby="t-certifs">
+    <div class="boite certifs">
+      <div class="pile">
+        <h2 id="t-certifs">Préparez une certification</h2>
+        <p class="chapo">Le centre vous prépare. L’examen se passe auprès de l’organisme officiel.</p>
+        <p>
+          <a class="lien" href={PAGES.certifications}>
+            Comparer les certifications <Icone nom="fleche" taille={18} class="va" />
+          </a>
+        </p>
+      </div>
+      <ul>
+        {
+          certifs.map((c) => (
+            <li>
+              <a href={`${PAGES.certifications}#${c.id}`}>
+                <b>{c.nom}</b>
+                <span class="doux">{c.org}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="t-outils">
+    <Defile />
+  </section>
+
+  <section class="section venir" aria-labelledby="t-faq">
+    <div class="boite venir__grille">
+      <div>
+        <h2 id="t-faq" class="tete">Vos questions</h2>
+        <Faq />
+      </div>
+      <aside class="pile" aria-labelledby="t-venir">
+        <PhotoD photo="tangerPlace" forme="1.5" sizes="(min-width: 64rem) 460px, calc(100vw - 40px)" />
+        <h3 id="t-venir">Venez voir le centre</h3>
+        <p class="doux">{P.site.adresse}<br />{P.site.horaires}</p>
+        <a class="lien" href={CARTE} target="_blank" rel="noopener">Ouvrir dans Google Maps <Icone nom="dehors" taille={18} /></a>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ─── premier écran */
+  .heros__grille {
+    display: grid;
+    gap: var(--e6);
+    padding-block: var(--e4) var(--e6);
+  }
+  .heros__txt {
+    display: grid;
+    gap: var(--e5);
+    align-content: center;
+    justify-items: start;
+  }
+  .heros .chapo {
+    max-width: 44ch;
+  }
+  .chercher {
+    display: flex;
+    align-items: center;
+    gap: var(--e3);
+    width: 100%;
+    max-width: 32rem;
+    min-height: 4rem;
+    padding: var(--e2) var(--e2) var(--e2) var(--e4);
+    font: 500 1.0625rem/1.2 var(--texte);
+    color: var(--doux);
+    text-align: left;
+    background: var(--blanc);
+    border: 2px solid var(--nuit);
+    border-radius: 10px 999px 999px 10px;
+  }
+  .chercher b {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-left: auto;
+    color: var(--nuit);
+    background: var(--orange);
+    border-radius: 50%;
+    transition: background-color 0.2s;
+  }
+  .chercher:hover b {
+    background: var(--orange-clair);
+  }
+  .heros__liens {
+    gap: 0 var(--e5);
+  }
+  @media (min-width: 64rem) {
+    .heros__grille {
+      grid-template-columns: 1fr 1.08fr;
+      gap: clamp(2rem, 4vw, 4.5rem);
+      align-items: center;
+      min-height: min(46rem, calc(100dvh - 5rem));
+      padding-block: var(--e5) var(--e7);
+    }
+  }
+  @media (max-width: 63.99rem) {
+    .heros__txt {
+      gap: var(--e4);
+    }
+  }
+
+  /* ─── domaines */
+  .tuiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    border-top: 1px solid var(--ligne);
+    column-gap: var(--e5);
+  }
+  .tuiles a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--e4);
+    min-height: 6.5rem;
+    padding: var(--e3) var(--e4) var(--e3) 0;
+    text-decoration: none;
+    border-bottom: 1px solid var(--ligne);
+    isolation: isolate;
+    transition:
+      color 0.25s,
+      padding 0.35s var(--courbe);
+  }
+  .tuiles a::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -1px 0;
+    background: var(--peche);
+    border-radius: var(--d);
+    clip-path: circle(0% at 2.25rem 50%);
+    transition: clip-path 0.5s var(--courbe);
+  }
+  .tuiles b {
+    display: block;
+    font: 700 1.125rem/1.3 var(--titre);
+  }
+  .tuiles small {
+    font-size: 0.9375rem;
+    color: var(--doux);
+    transition: color 0.25s;
+  }
+  .tuiles a > :global(.va) {
+    margin-left: auto;
+  }
+  @media (hover: hover) {
+    .tuiles a:hover {
+      padding-inline: var(--e3) var(--e6);
+    }
+    .tuiles a:hover::before {
+      clip-path: circle(120% at 2.25rem 50%);
+    }
+  }
+  .tuiles a:active {
+    background: var(--brume);
+  }
+
+  /* ─── parcours */
+  @media (min-width: 64rem) {
+    .tete--deux {
+      grid-template-columns: 1.4fr 1fr;
+      gap: var(--e6);
+      align-items: end;
+    }
+    .tete--deux > :last-child {
+      justify-self: end;
+    }
+  }
+  .lignes {
+    display: grid;
+    gap: var(--e7);
+  }
+  .lignes a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--e4);
+    padding-block: var(--e3);
+    text-decoration: none;
+  }
+  .lignes a h3 span {
+    display: inline-block;
+  }
+  .lignes__h {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e3);
+    font: 700 1.25rem/1 var(--titre);
+    white-space: nowrap;
+  }
+  .lignes a:hover h3 {
+    text-decoration: underline;
+    text-decoration-color: var(--orange);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.25em;
+  }
+  .lignes a:hover :global(.va) {
+    transform: translateX(4px);
+  }
+
+  /* ─── formations courtes */
+  .courtes {
+    grid-auto-columns: min(16.5rem, 72vw);
+    margin-bottom: var(--e4);
+  }
+  .courtes a {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e2);
+    height: 100%;
+    min-height: 14rem;
+    padding: var(--e5);
+    text-decoration: none;
+    background: var(--peche);
+    border-radius: 14px;
+    transition: background-color 0.25s;
+  }
+  .courtes a:hover {
+    background: #fbdcc4;
+  }
+  .courtes h3 span {
+    display: inline-block;
+  }
+  .prix {
+    margin-top: auto;
+    font: 800 1.75rem/1.1 var(--titre);
+    letter-spacing: -0.02em;
+  }
+  .prix small {
+    display: block;
+    margin-bottom: var(--e1);
+    font: 500 0.9375rem/1.3 var(--texte);
+    letter-spacing: 0;
+  }
+
+  /* ─── entreprises */
+  .equipe {
+    display: grid;
+    gap: var(--e6) var(--e8);
+    align-items: center;
+  }
+  .equipe__liste {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 0 var(--e5);
+    margin-block: var(--e2) var(--e4);
+  }
+  .equipe__liste a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid rgb(255 255 255 / 0.18);
+    transition: border-color 0.2s;
+  }
+  .equipe__liste a:hover {
+    border-color: var(--orange);
+  }
+  @media (min-width: 64rem) {
+    .equipe {
+      grid-template-columns: 1fr 1.1fr;
+    }
+  }
+
+  /* ─── certifications */
+  .certifs {
+    display: grid;
+    gap: var(--e6) var(--e8);
+  }
+  .certifs li a {
+    display: grid;
+    gap: 0 var(--e5);
+    align-items: baseline;
+    padding-block: var(--e4);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ligne);
+  }
+  .certifs li:first-child a {
+    border-top: 1px solid var(--ligne);
+  }
+  .certifs b {
+    font: 700 1.0625rem/1.35 var(--titre);
+  }
+  .certifs li a:hover b {
+    text-decoration: underline;
+    text-decoration-color: var(--orange);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+  @media (min-width: 40rem) {
+    .certifs li a {
+      grid-template-columns: 1fr auto;
+    }
+  }
+  @media (min-width: 64rem) {
+    .certifs {
+      grid-template-columns: 1fr 1.3fr;
+    }
+    .certifs .pile {
+      position: sticky;
+      top: 8rem;
+      align-self: start;
+    }
+  }
+
+  /* ─── questions et venue */
+  .venir {
+    padding-top: 0;
+  }
+  .venir__grille {
+    display: grid;
+    gap: var(--e8);
+  }
+  .venir aside {
+    justify-items: start;
+  }
+  .venir aside :global(.photo-d) {
+    width: 100%;
+    margin-bottom: var(--e2);
+  }
+  @media (min-width: 64rem) {
+    .venir__grille {
+      grid-template-columns: 1.5fr 1fr;
+    }
+    .venir aside {
+      position: sticky;
+      top: 7rem;
+      align-self: start;
+    }
+  }
+</style>

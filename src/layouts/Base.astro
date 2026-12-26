@@ -1,0 +1,103 @@
+---
+// Gabarit de toutes les pages : en-tête, contenu, pied, recherche, barre du bas (téléphone).
+import '../styles/global.css';
+import display from '@fontsource-variable/red-hat-display/files/red-hat-display-latin-wght-normal.woff2?url';
+import texte from '@fontsource-variable/red-hat-text/files/red-hat-text-latin-wght-normal.woff2?url';
+import Seo from '../components/Seo.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Recherche from '../components/Recherche.astro';
+import BarreBas from '../components/BarreBas.astro';
+import type { Miette } from '../lib/miettes.ts';
+import { P } from '../lib/textes.ts';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Message WhatsApp prêt à envoyer depuis cette page. */
+  waMessage?: string;
+  miettes?: Miette[];
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+  /** Pas de bandeau « Parlons-en » au-dessus du pied de page. */
+  sansAppel?: boolean;
+  /** La page a sa propre barre d'action : la barre d'onglets est cachée. */
+  sansBarre?: boolean;
+}
+const {
+  title,
+  description,
+  waMessage = P.site.message_defaut,
+  miettes,
+  jsonLd,
+  noindex,
+  sansAppel = false,
+  sansBarre = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="apple-mobile-web-app-title" content="IT Open Academy" />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icone-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={texte} as="font" type="font/woff2" crossorigin />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <Seo {title} {description} {noindex} {miettes} {jsonLd} />
+    <script is:inline>
+      // Avant le premier affichage : le site prend les gestes et les repères du téléphone utilisé.
+      (function (d, n) {
+        var ios = /iPhone|iPad|iPod/.test(n.userAgent) || (/Mac/.test(n.userAgent) && n.maxTouchPoints > 1);
+        d.dataset.os = ios ? 'ios' : /Android/.test(n.userAgent) ? 'android' : 'autre';
+        d.classList.add('js');
+      })(document.documentElement, navigator);
+      // La carte touchée devient le titre de la page suivante, et l'inverse au retour.
+      (function () {
+        var fiche = function (u) {
+          var m = u && new URL(u).pathname.match(/^\/(formations|parcours)\/([^/]+)\/$/);
+          return m && m[0];
+        };
+        var nommer = function (chemin) {
+          var e = chemin && document.querySelector('a[data-morphe][href="' + chemin + '"] [data-titre]');
+          if (e) {
+            // Un seul élément peut porter ce nom : le grand titre le laisse à la carte.
+            var h = document.querySelector('h1 .nom');
+            if (h) h.style.viewTransitionName = 'none';
+            e.style.viewTransitionName = 'titre';
+          }
+          return e;
+        };
+        addEventListener('pageswap', function (e) {
+          if (e.viewTransition && e.activation && e.activation.entry) nommer(fiche(e.activation.entry.url));
+        });
+        addEventListener('pagereveal', function (e) {
+          if (!e.viewTransition || !window.navigation || !navigation.activation || !navigation.activation.from) return;
+          var x = nommer(fiche(navigation.activation.from.url));
+          if (x)
+            e.viewTransition.finished.finally(function () {
+              x.style.viewTransitionName = '';
+              var h = document.querySelector('h1 .nom');
+              if (h) h.style.viewTransitionName = '';
+            });
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <Header {waMessage} />
+    <main id="contenu" tabindex="-1">
+      <slot />
+    </main>
+    <Footer {waMessage} {sansAppel} />
+    <Recherche />
+    {sansBarre ? <slot name="barre" /> : <BarreBas {waMessage} />}
+  </body>
+</html>

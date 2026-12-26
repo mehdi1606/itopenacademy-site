@@ -1,0 +1,242 @@
+---
+// Catalogue : les 75 formations, avec recherche et filtres. L'adresse garde les filtres (partage, retour).
+import Base from '../../layouts/Base.astro';
+import Tete from '../../components/Tete.astro';
+import Icone from '../../components/Icone.astro';
+import CarteFormation from '../../components/CarteFormation.astro';
+import { P } from '../../lib/textes.ts';
+import { PAGES } from '../../lib/liens.ts';
+import { domaines } from '../../lib/domaines.ts';
+import { formationsParPole, formationsParPublic } from '../../lib/data.ts';
+import { entree } from '../../lib/recherche.ts';
+
+const miettes = [{ label: 'Accueil', href: PAGES.accueil }, { label: 'Formations' }];
+const publics = [
+  { id: 'p', t: 'Pour vous', n: formationsParPublic('p').length },
+  { id: 'e', t: 'Pour votre équipe', n: formationsParPublic('e').length },
+];
+const listes = (['p', 'e'] as const).flatMap((pub) => domaines(pub).flatMap((d) => formationsParPole(pub, d.pole)));
+---
+
+<Base title={P.meta.formations.title} description={P.meta.formations.description} {miettes}>
+  <Tete {miettes} titre="Toutes les formations" chapo="Cherchez un outil ou un sujet, ou choisissez un domaine." />
+
+  <div class="boite catalogue" id="catalogue">
+    <form class="filtres" id="filtres" role="search" aria-label="Recherche et filtres">
+      <div class="publics" role="group" aria-label="Pour qui ?">
+        {
+          publics.map((x) => (
+            <button type="button" data-pub={x.id} aria-pressed={x.id === 'p' ? 'true' : 'false'}>
+              {x.t} <small>{x.n}</small>
+            </button>
+          ))
+        }
+      </div>
+      <div class="champ champ--q">
+        <label for="q">Rechercher</label>
+        <input id="q" name="q" type="search" placeholder="Excel, Python, réseau…" autocomplete="off" enterkeyhint="search" />
+      </div>
+      <div class="champ" data-niveau>
+        <label for="niveau">Niveau</label>
+        <select id="niveau" name="niveau">
+          <option value="">Tous</option>
+          <option value="debutant">Débutant</option>
+          <option value="intermediaire">Intermédiaire</option>
+          <option value="avance">Avancé</option>
+        </select>
+      </div>
+      <div class="champ" data-duree>
+        <label for="duree">Durée</label>
+        <select id="duree" name="duree">
+          <option value="">Toutes</option>
+          <option value="courte">Moins de 25 h</option>
+          <option value="moyenne">De 25 à 40 h</option>
+          <option value="longue">Plus de 40 h</option>
+        </select>
+      </div>
+    </form>
+
+    {
+      (['p', 'e'] as const).map((pub) => (
+        <div class="glisse domaines" role="group" aria-label="Domaine" data-domaines={pub} hidden={pub === 'e'}>
+          <button type="button" class="puce" data-domaine="" aria-pressed="true">
+            Tous
+          </button>
+          {domaines(pub).map((d) => (
+            <button type="button" class="puce" data-domaine={d.cle} aria-pressed="false">
+              {d.court}
+            </button>
+          ))}
+        </div>
+      ))
+    }
+
+    <div class="bilan">
+      <p id="compte" aria-live="polite">{publics[0]!.n} formations</p>
+      <button type="button" class="lien" id="effacer" hidden>Effacer les filtres</button>
+    </div>
+
+    <ul class="grille" id="grille">
+      {
+        listes.map((f) => {
+          const e = entree(f);
+          return (
+            <li data-id={e.id} data-pub={e.pub} data-texte={e.texte} data-domaine={e.domaine} data-niveau={e.niveau} data-duree={e.duree} hidden={e.pub === 'e'}>
+              <CarteFormation {f} titre="h2" />
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <div class="vide pile" id="vide" hidden>
+      <h2>Aucune formation ne correspond</h2>
+      <p class="doux">Enlevez un filtre ou essayez un autre mot. Nous pouvons aussi vous orienter.</p>
+      <p class="rang">
+        <button type="button" class="bouton" data-effacer>Effacer les filtres</button>
+        <a class="bouton bouton--vide" href={PAGES.orientation}>Trouver ma formation</a>
+      </p>
+    </div>
+
+    <aside class="aussi">
+      <p>
+        <b>Langues et Kids Club</b>
+        <span class="doux">Ces cours n’ont pas encore de fiche : leur programme se demande au centre.</span>
+      </p>
+      <p class="rang">
+        <a class="lien" href={PAGES.langues}>Langues <Icone nom="fleche" taille={18} class="va" /></a>
+        <a class="lien" href={PAGES.kids}>Kids Club <Icone nom="fleche" taille={18} class="va" /></a>
+      </p>
+    </aside>
+  </div>
+</Base>
+
+<script>
+  import '../../scripts/catalogue.ts';
+</script>
+
+<style>
+  .catalogue {
+    padding-bottom: var(--section);
+  }
+  .filtres {
+    display: grid;
+    gap: var(--e4);
+    align-items: end;
+  }
+  .publics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 3.25rem;
+    padding: 4px;
+    background: var(--brume);
+    border-radius: 12px;
+  }
+  .publics button {
+    padding-inline: var(--e4);
+    font: 700 1rem/1.1 var(--titre);
+    white-space: nowrap;
+    border-radius: 9px;
+    transition: background-color 0.2s;
+  }
+  .publics button[aria-pressed='true'] {
+    color: var(--blanc);
+    background: var(--nuit);
+  }
+  .publics small {
+    margin-left: var(--e1);
+    font: 600 0.875rem/1 var(--titre);
+    opacity: 0.8;
+  }
+  .domaines {
+    margin-top: var(--e5);
+    gap: var(--e2);
+  }
+  .domaines .puce {
+    white-space: nowrap;
+  }
+  .bilan {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e4);
+    min-height: 2.75rem;
+    margin-block: var(--e4);
+  }
+  .bilan p {
+    font: 700 1.125rem/1.3 var(--titre);
+  }
+  .grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--e4);
+  }
+  .vide {
+    padding-block: var(--e7);
+  }
+  .vide h2 {
+    font-size: var(--t-3);
+  }
+  .aussi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e3) var(--e6);
+    margin-top: var(--e7);
+    padding: var(--e5);
+    background: var(--brume);
+    border-radius: 14px;
+  }
+  .aussi b,
+  .aussi span {
+    display: block;
+  }
+  .aussi b {
+    font: 700 1.125rem/1.4 var(--titre);
+  }
+  .aussi .rang {
+    gap: 0 var(--e5);
+  }
+  @media (min-width: 40rem) {
+    .filtres {
+      grid-template-columns: 1fr 1fr;
+    }
+    .publics,
+    .champ--q {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 39.99rem) {
+    .filtres {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--e3);
+    }
+    .publics,
+    .champ--q {
+      grid-column: 1 / -1;
+    }
+    .publics button {
+      padding-inline: var(--e2);
+      font-size: 0.9375rem;
+    }
+    .grille {
+      gap: var(--e3);
+    }
+  }
+  @media (min-width: 64rem) {
+    .filtres {
+      grid-template-columns: auto 1.4fr 1fr 1fr;
+    }
+    .publics,
+    .champ--q {
+      grid-column: auto;
+    }
+    .domaines {
+      display: flex;
+      flex-wrap: wrap;
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+  }
+</style>

@@ -1,0 +1,84 @@
+---
+// Photo dans la forme du « D » du logo. Elle s'ouvre de gauche à droite en arrivant à l'écran.
+import { Picture } from 'astro:assets';
+import { photoPar } from '../lib/photos.ts';
+
+interface Props {
+  photo: string;
+  /** Largeur affichée, pour que le navigateur choisisse le bon fichier. */
+  sizes?: string;
+  priorite?: boolean;
+  /** Rapport largeur / hauteur. */
+  forme?: string;
+  class?: string;
+}
+const {
+  photo,
+  sizes = '(min-width: 64rem) 560px, calc(100vw - 40px)',
+  priorite = false,
+  forme = '4 / 3',
+  class: classe,
+} = Astro.props;
+const p = photoPar(photo);
+const widths = [480, 800, 1200].filter((w) => w <= p.src.width);
+---
+
+<div class:list={['photo-d', { 'photo-d--ouvre': !priorite }, classe]} style={`--forme:${forme}`}>
+  <Picture
+    src={p.src}
+    formats={['avif', 'webp']}
+    {widths}
+    {sizes}
+    width={widths.at(-1)}
+    alt={p.alt}
+    loading={priorite ? 'eager' : 'lazy'}
+    fetchpriority={priorite ? 'high' : 'auto'}
+    decoding="async"
+  />
+</div>
+
+<style>
+  .photo-d {
+    overflow: hidden;
+    aspect-ratio: var(--forme);
+    background: var(--ligne);
+    border-radius: 14px 999px 999px 14px;
+  }
+  .photo-d :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .photo-d :global(picture) {
+    height: 100%;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .photo-d--ouvre {
+        animation: ouvre linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 38%;
+      }
+      .photo-d--ouvre :global(img) {
+        animation: recule linear both;
+        animation-timeline: view();
+      }
+    }
+  }
+  @keyframes ouvre {
+    from {
+      clip-path: inset(0 45% 0 0 round 14px 999px 999px 14px);
+    }
+    to {
+      clip-path: inset(0 0 0 0 round 14px 999px 999px 14px);
+    }
+  }
+  @keyframes recule {
+    from {
+      transform: scale(1.14);
+    }
+    to {
+      transform: none;
+    }
+  }
+</style>

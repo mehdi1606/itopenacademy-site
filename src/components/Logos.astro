@@ -1,0 +1,33 @@
+---
+// Logos des premiers outils d'une formation ou d'un parcours. Décoratifs : la fiche donne les noms écrits.
+import { LOGOS } from '../lib/icones.ts';
+interface Props {
+  outils: readonly string[];
+  max?: number;
+  taille?: number;
+}
+const { outils, max = 4, taille = 24 } = Astro.props;
+const uniques = new Map(outils.filter((o) => o in LOGOS).map((o) => [LOGOS[o]![0], LOGOS[o]![1]]));
+const montres = [...uniques].slice(0, max);
+---
+
+{
+  montres.length > 0 && (
+    <span class="logos-o" aria-hidden="true">
+      {montres.map(([fichier, couleur]) => (
+        <svg width={taille} height={taille} viewBox="0 0 24 24" style={`color:${couleur}`}>
+          <use href={`/logos/${fichier}.svg#l`} />
+        </svg>
+      ))}
+    </span>
+  )
+}
+
+<style>
+  .logos-o {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--e3);
+    align-items: center;
+  }
+</style>

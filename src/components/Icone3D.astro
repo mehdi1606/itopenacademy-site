@@ -1,0 +1,40 @@
+---
+// Icône 3D décorative (public/3d, faite par scripts/icones3d.mjs). Fixe par défaut ;
+// src/scripts/film3d.ts la fait tourner une fois : à l'arrivée à l'écran avec `auto`, sinon au survol.
+interface Props {
+  nom: string;
+  taille?: number;
+  auto?: boolean;
+}
+const { nom, taille = 64, auto = false } = Astro.props;
+---
+
+<span class="i3d" data-i3d={nom} data-auto={auto} style={`--c:${taille}px`} aria-hidden="true"><img src={`/3d/${nom}.webp`} width="176" height="176" alt="" loading="lazy" decoding="async" /></span>
+
+<style>
+  .i3d {
+    position: relative;
+    display: block;
+    flex: none;
+    width: var(--c);
+    height: var(--c);
+    /* L'objet a de la place pour tourner : son bord gauche s'aligne quand même sur le texte. */
+    margin-left: calc(var(--c) * -0.17);
+    overflow: hidden;
+  }
+  .i3d > img {
+    width: 100%;
+    height: 100%;
+  }
+  .i3d[data-joue] > img {
+    visibility: hidden;
+  }
+  .i3d > :global(.film) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: auto;
+    max-width: none;
+    height: 100%;
+  }
+</style>

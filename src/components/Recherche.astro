@@ -1,0 +1,180 @@
+---
+// Recherche dans tout le site : 75 formations, parcours, certifications et pages. Raccourci : Ctrl + K.
+import Icone from './Icone.astro';
+const idees = ['Excel', 'React', 'Cybersécurité', 'Anglais', 'Power BI', 'Lean'];
+---
+
+<dialog id="recherche" class="recherche" aria-label="Rechercher une formation">
+  <form class="recherche__champ" action="/formations/" role="search">
+    <Icone nom="search" taille={22} />
+    <input
+      type="search"
+      name="q"
+      id="q-site"
+      aria-label="Que voulez-vous apprendre ?"
+      placeholder="Que voulez-vous apprendre ?"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      enterkeyhint="search"
+      role="combobox"
+      aria-expanded="false"
+      aria-controls="r-liste"
+      aria-autocomplete="list"
+    />
+    <button type="button" data-ferme aria-label="Fermer la recherche"><Icone nom="fermer" taille={22} /></button>
+  </form>
+  <p class="cache" id="r-etat" aria-live="polite"></p>
+  <div class="recherche__corps">
+    <div id="r-idees" class="recherche__idees">
+      <p class="doux petit">Par exemple</p>
+      <div class="rang">
+        {
+          idees.map((x) => (
+            <button type="button" class="puce" data-idee={x}>
+              {x}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+    <ul id="r-liste" role="listbox" aria-label="Résultats"></ul>
+    <p id="r-vide" class="recherche__vide" hidden>
+      Aucun résultat. Essayez un autre mot, ou <a class="lien" href="/orientation/">laissez-vous guider</a>
+    </p>
+  </div>
+</dialog>
+
+<script>
+  import '../scripts/recherche-site.ts';
+</script>
+
+<style>
+  .recherche {
+    width: min(44rem, calc(100% - 2rem));
+    max-height: min(40rem, 80dvh);
+    margin: 10dvh auto auto;
+    padding: 0;
+    overflow: hidden;
+    color: var(--nuit);
+    background: var(--blanc);
+    border: 0;
+    border-radius: var(--r-grand);
+    opacity: 0;
+    transform: translateY(-16px) scale(0.98);
+    transition:
+      opacity 0.18s,
+      transform 0.3s var(--courbe),
+      display 0.3s allow-discrete,
+      overlay 0.3s allow-discrete;
+  }
+  .recherche[open] {
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    .recherche[open] {
+      opacity: 0;
+      transform: translateY(-16px) scale(0.98);
+    }
+  }
+  .recherche::backdrop {
+    background: rgb(18 35 63 / 0.55);
+  }
+  .recherche__champ {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--e3);
+    padding: 0 var(--e3) 0 var(--e5);
+    border-bottom: 1px solid var(--ligne);
+  }
+  .recherche__champ input {
+    flex: 1;
+    min-width: 0;
+    height: 4.25rem;
+    font: 600 1.1875rem/1 var(--titre);
+    background: none;
+    border: 0;
+    outline: none;
+    appearance: none;
+  }
+  .recherche__champ input::placeholder {
+    color: var(--doux);
+    opacity: 1;
+  }
+  .recherche__champ input::-webkit-search-cancel-button {
+    display: none;
+  }
+  .recherche__champ:focus-within {
+    box-shadow: inset 0 -3px 0 var(--orange);
+  }
+  .recherche__champ button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+  }
+  .recherche__champ button:hover {
+    background: var(--brume);
+  }
+  .recherche__corps {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--e3);
+  }
+  .recherche__idees {
+    display: grid;
+    gap: var(--e3);
+    padding: var(--e3);
+  }
+  .recherche__vide {
+    padding: var(--e4) var(--e3);
+  }
+  .recherche :global(.res) {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0 var(--e4);
+    align-items: center;
+    min-height: 3.75rem;
+    padding: var(--e2) var(--e4) var(--e2) var(--e3);
+    text-decoration: none;
+    border-radius: var(--r);
+  }
+  .recherche :global(.res[aria-selected='true']),
+  .recherche :global(.res:hover) {
+    background: var(--brume);
+  }
+  .recherche :global(.res b) {
+    display: block;
+    font: 700 1.0625rem/1.3 var(--titre);
+  }
+  .recherche :global(.res small) {
+    display: block;
+    font-size: var(--t-petit);
+    line-height: 1.4;
+    color: var(--doux);
+  }
+  .recherche :global(.res em) {
+    font: 600 var(--t-petit) / 1.3 var(--titre);
+    white-space: nowrap;
+  }
+  @media (max-width: 40rem) {
+    /* Téléphone : plein écran, le champ reste au-dessus du clavier. */
+    .recherche {
+      width: 100%;
+      max-width: none;
+      height: 100dvh;
+      max-height: none;
+      margin: 0;
+      padding-top: env(safe-area-inset-top);
+      border-radius: 0;
+    }
+    .recherche__champ {
+      padding-left: var(--marge);
+    }
+  }
+</style>

@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import Icone from '../components/Icone.astro';
+import { P } from '../lib/textes.ts';
+import { PAGES } from '../lib/liens.ts';
+---
+
+<Base title={P.meta.erreur404.title} description={P.meta.erreur404.description} noindex sansAppel>
+  <section class="boite perdu">
+    <div class="signe" aria-hidden="true"><i></i><b></b></div>
+    <h1>Cette page n’existe pas</h1>
+    <p class="chapo">Son adresse a peut-être changé. Les formations, elles, sont toujours là.</p>
+    <p class="rang">
+      <a class="bouton bouton--large" href={PAGES.formations}>Voir les formations <Icone nom="fleche" taille={20} class="va" /></a>
+      <a class="bouton bouton--vide bouton--large" href={PAGES.accueil}>Retour à l’accueil</a>
+    </p>
+  </section>
+</Base>
+
+<style>
+  .perdu {
+    display: grid;
+    gap: var(--e5);
+    align-content: center;
+    min-height: 70dvh;
+    padding-block: var(--e8);
+  }
+  .rang {
+    max-width: none;
+  }
+  /* Le « i » a perdu son point. */
+  .signe {
+    display: flex;
+    gap: var(--e6);
+    align-items: end;
+    height: 9rem;
+  }
+  .signe i {
+    width: 1.75rem;
+    height: 100%;
+    background: var(--orange);
+    border-radius: 4px;
+  }
+  .signe b {
+    width: 1.75rem;
+    height: 1.75rem;
+    background: var(--nuit);
+    border-radius: 50%;
+    animation: roule 1.1s var(--courbe) both;
+  }
+  @keyframes roule {
+    from {
+      transform: translate(-3.75rem, 0);
+    }
+  }
+</style>

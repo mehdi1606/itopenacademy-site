@@ -1,0 +1,610 @@
+{
+  "_note": "Textes réutilisés sur plusieurs pages : messages WhatsApp, fiches, certifications, pages légales, textes des images et titres pour Google.",
+  "site": {
+    "message_defaut": "Bonjour, je souhaite des informations sur vos formations.",
+    "message_visite": "Bonjour, je souhaite visiter le centre.",
+    "adresse": "Immeuble Atento Mabrouk, 23, rue Carnot, 9e étage, unité 1, Tanger",
+    "horaires": "Du lundi au samedi, de 9 h 30 à 19 h 30",
+    "partenaire_alt": "GT2S, Global Technology Solutions & Services",
+    "logos_note": "Les logos appartiennent à leurs propriétaires. Ils montrent les outils utilisés en cours, pas un partenariat.",
+    "prix": {
+      "valeur": "À partir de {prix} DH",
+      "note": "Prix par personne, examen officiel non compris.",
+      "label": "Prix"
+    }
+  },
+  "meta": {
+    "accueil": {
+      "title": "IT Open Academy : centre de formation à Tanger",
+      "description": "75 formations à Tanger pour les particuliers et les entreprises : informatique, design, marketing, data, réseaux, industrie. Petits groupes et pratique."
+    },
+    "formations": {
+      "title": "Toutes les formations à Tanger | IT Open Academy",
+      "description": "Développement, design, marketing, data, réseaux, bureautique, industrie : cherchez parmi 75 formations par domaine, niveau ou durée."
+    },
+    "parcours": {
+      "title": "Quatre parcours complets, de 126 à 162 h | IT Open Academy",
+      "description": "Développeur Full Stack, Media Buyer, Data Analyst, Technicien IT : quatre parcours avec beaucoup de pratique et un vrai projet à la fin."
+    },
+    "entreprises": {
+      "title": "Formations pour entreprises à Tanger | IT Open Academy",
+      "description": "35 formations dans 12 domaines, de la qualité à l’IA, dans vos locaux ou au centre, à Tanger. Préparez votre demande de devis en ligne."
+    },
+    "certifications": {
+      "title": "Préparation aux certifications | IT Open Academy",
+      "description": "CCNA, ITIL 4 Foundation, ServiceNow, PL-300, MOS, Salesforce, Meta, Google Ads : les certifications que le centre vous aide à préparer."
+    },
+    "langues": {
+      "title": "Anglais, espagnol, français à Tanger | IT Open Academy",
+      "description": "Cours d’anglais, d’espagnol et de français pour tous les niveaux, à Tanger. Demandez le programme au centre, sur WhatsApp."
+    },
+    "kids": {
+      "title": "Kids Club à Tanger | IT Open Academy",
+      "description": "IT Open Academy a un Kids Club, pour les enfants. Âges, activités, horaires : demandez le programme au centre, sur WhatsApp."
+    },
+    "centre": {
+      "title": "Le centre, 23 rue Carnot à Tanger | IT Open Academy",
+      "description": "Immeuble Atento Mabrouk, 23, rue Carnot, 9e étage, à Tanger. Ouvert du lundi au samedi, de 9 h 30 à 19 h 30. Accès, formats et questions."
+    },
+    "contact": {
+      "title": "Contact : WhatsApp, téléphone, e-mail | IT Open Academy",
+      "description": "Un message WhatsApp suffit pour commencer. Téléphone, e-mail, Instagram et adresse d’IT Open Academy, à Tanger."
+    },
+    "mentions": {
+      "title": "Mentions légales | IT Open Academy",
+      "description": "Éditeur, hébergeur et crédits des images du site d’IT Open Academy, centre de formation à Tanger."
+    },
+    "confidentialite": {
+      "title": "Confidentialité | IT Open Academy",
+      "description": "Ce site ne vous suit pas : pas de mesure d’audience, pas de compte, pas de formulaire enregistré. Et ce qui se passe quand vous nous écrivez."
+    },
+    "erreur404": {
+      "title": "Page introuvable | IT Open Academy",
+      "description": "Cette page n’existe pas ou a changé d’adresse. Retrouvez les formations d’IT Open Academy, à Tanger."
+    },
+    "modeles": {
+      "_note": "duree is the formatted duration, for example 60 h or 3 jours. pole is the pole field of the course.",
+      "fiche_particulier": {
+        "title": "{nom} : formation à Tanger | IT Open Academy",
+        "title_court": "{nom} | IT Open Academy",
+        "description": "Formation {nom} ({pole}) : {duree}, en petit groupe, à Tanger. Programme, prérequis et outils."
+      },
+      "fiche_entreprise": {
+        "title": "{nom} : formation en entreprise | IT Open Academy",
+        "title_court": "{nom} (entreprises) | IT Open Academy",
+        "description": "Formation {nom} pour vos équipes ({pole}) : {duree}, dans vos locaux ou au centre, à Tanger. Devis sur demande."
+      },
+      "parcours": {
+        "title": "Parcours {nom}, {heures} h | IT Open Academy",
+        "title_court": "{nom}, {heures} h | IT Open Academy",
+        "description": "Parcours {nom} : {heures} h à Tanger, étape par étape, avec beaucoup de pratique et un vrai projet à la fin."
+      }
+    },
+    "packs": {
+      "title": "Packs et formations courtes à Tanger | IT Open Academy",
+      "description": "Formations courtes avec leur prix, mini-packs de deux formations et packs pour les entreprises, à Tanger. Demandez le planning au centre."
+    },
+    "orientation": {
+      "title": "Trouver ma formation | IT Open Academy",
+      "description": "Quelques questions simples pour trouver la formation ou le parcours qui vous correspond, à IT Open Academy, à Tanger."
+    }
+  },
+  "fiche": {
+    "metiers_vises": "Métiers visés",
+    "debouche_general": "À quoi ça sert",
+    "metiers_vises_note": "Ce sont les métiers auxquels cette formation prépare. Ce n’est pas une promesse d’embauche.",
+    "attestation": "À la fin, vous recevez une attestation de formation IT Open Academy.",
+    "sans_organisme": "Niveau visé : {niveau}. Demandez au centre quel organisme délivre la certification, et comment se passe l’examen.",
+    "certification_note": "Cette formation est une préparation à la certification. L’examen se passe auprès de l’organisme officiel, qui délivre la certification. Demandez au centre les modalités d’examen.",
+    "message_particulier": "Bonjour, je souhaite des informations sur la formation : {nom}.",
+    "message_entreprise": "Bonjour, je souhaite un devis pour former mon équipe : {nom}."
+  },
+  "parcours": {
+    "message": "Bonjour, le parcours {nom} m’intéresse. Pouvez-vous m’en dire plus ?",
+    "pages": {
+      "dev": {
+        "intro": "Vous commencez par Git et GitHub, pour enregistrer chaque version de votre travail. Vous construisez ensuite des pages avec HTML, CSS et JavaScript, puis des écrans complets avec React.js. Vous terminez par ce qui ne se voit pas : le serveur et les bases de données, avec Node.js et Express.",
+        "precision": "Aucun prérequis pour la première étape : le parcours part de zéro."
+      },
+      "media": {
+        "intro": "Vous créez vos visuels avec Canva, Photoshop et Illustrator. Vous écrivez les accroches et les scripts de vos vidéos publicitaires. Puis vous lancez vos campagnes sur Facebook, Instagram, TikTok et Google, et vous lisez leurs résultats.",
+        "precision": "Ce parcours vous apprend à écrire le script d’une vidéo, pas à la monter. Le montage a sa propre formation, Montage vidéo (CapCut, Premiere Pro), 24 h. Dites-nous si vous voulez l’ajouter."
+      },
+      "data": {
+        "intro": "Vous apprenez à programmer avec Python, pas à pas. Vous transformez ensuite des données en tableaux de bord avec Power BI. Puis vous automatisez des tâches sans coder, avec n8n ou Make, et vous terminez par l’IA générative et ses agents.",
+        "precision": "La formation Data Visualisation demande les bases d’Excel, et ce parcours ne les enseigne pas. Si vous ne les avez pas, dites-le-nous avant de commencer."
+      },
+      "it": {
+        "intro": "Vous commencez par Linux et sa ligne de commande. Vous configurez ensuite des routeurs, des switches et des réseaux d’entreprise. Puis vous apprenez ITIL 4, la méthode pour organiser un service informatique, et ServiceNow, l’outil qui suit incidents et demandes.",
+        "precision": "Le dépannage au quotidien est le sujet de la formation Helpdesk IT (30 h). La sécurité, elle, est abordée ici dans le cours réseaux, et approfondie dans Cybersecurity & Ethical Hacking (60 h). Ces deux formations ne font pas partie du parcours. Dites-nous si vous voulez les ajouter."
+      }
+    }
+  },
+  "packs": {
+    "message": "Bonjour, je souhaite des informations sur le pack : {nom} ({contenu}).",
+    "message_entreprise": "Bonjour, je souhaite un devis pour le pack entreprise : {nom}."
+  },
+  "orientation": {
+    "besoins": [
+      {
+        "n": 1,
+        "t": "Bureau et gestion",
+        "q": "Quel outil vous serait utile ?",
+        "choix": [
+          {
+            "t": "Word, Excel et PowerPoint",
+            "ids": [
+              "word-excel-powerpoint"
+            ]
+          },
+          {
+            "t": "Excel pour l’industrie",
+            "ids": [
+              "excel-industrie",
+              "word-excel-powerpoint"
+            ]
+          },
+          {
+            "t": "Un logiciel de gestion d’entreprise",
+            "ids": [
+              "odoo",
+              "sap"
+            ]
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "t": "Clients et langues",
+        "q": "Que voulez-vous améliorer ?",
+        "choix": [
+          {
+            "t": "Parler avec les clients",
+            "ids": [
+              "relation-client-centres-appels"
+            ]
+          },
+          {
+            "t": "Suivre les clients avec un logiciel",
+            "ids": [
+              "crm-dynamics-hubspot",
+              "salesforce-administrator"
+            ]
+          },
+          {
+            "t": "Une langue",
+            "page": "langues"
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "t": "Image et vidéo",
+        "q": "Que voulez-vous créer ?",
+        "choix": [
+          {
+            "t": "Des visuels simples",
+            "ids": [
+              "canva"
+            ]
+          },
+          {
+            "t": "Des photos retouchées et des logos",
+            "ids": [
+              "photoshop-illustrator",
+              "canva"
+            ]
+          },
+          {
+            "t": "Des vidéos",
+            "ids": [
+              "montage-video",
+              "copywriting-script-video"
+            ]
+          },
+          {
+            "t": "Des écrans de sites et d’applications",
+            "ids": [
+              "ui-ux-figma"
+            ]
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "t": "Vente et réseaux sociaux",
+        "q": "Quel est votre but ?",
+        "choix": [
+          {
+            "t": "Animer une page",
+            "ids": [
+              "community-management",
+              "copywriting-script-video"
+            ]
+          },
+          {
+            "t": "Faire de la publicité",
+            "ids": [
+              "meta-ads",
+              "tiktok-google-ads"
+            ]
+          },
+          {
+            "t": "Vendre en ligne",
+            "ids": [
+              "ecommerce-shopify",
+              "woocommerce"
+            ]
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "t": "Sites et applications",
+        "q": "Que voulez-vous construire ?",
+        "choix": [
+          {
+            "t": "Un site avec WordPress",
+            "ids": [
+              "wordpress",
+              "woocommerce"
+            ]
+          },
+          {
+            "t": "Des pages web, en code",
+            "ids": [
+              "frontend",
+              "git-github",
+              "react-js"
+            ]
+          },
+          {
+            "t": "Le moteur d’un site",
+            "ids": [
+              "php-laravel",
+              "backend-node-express",
+              "python-django",
+              "frontend"
+            ]
+          },
+          {
+            "t": "Une application mobile",
+            "ids": [
+              "flutter",
+              "react-native",
+              "python-debutants"
+            ]
+          }
+        ]
+      },
+      {
+        "n": 6,
+        "t": "Données et IA",
+        "q": "Par où voulez-vous commencer ?",
+        "choix": [
+          {
+            "t": "Apprendre à programmer",
+            "ids": [
+              "python-debutants"
+            ]
+          },
+          {
+            "t": "Automatiser des tâches",
+            "ids": [
+              "automatisation-n8n-make",
+              "generative-ai-agents"
+            ],
+            "direct": true
+          },
+          {
+            "t": "Lire et montrer des chiffres",
+            "ids": [
+              "data-visualisation"
+            ]
+          },
+          {
+            "t": "Travailler avec l’IA",
+            "ids": [
+              "generative-ai-agents",
+              "machine-deep-learning",
+              "python-debutants"
+            ]
+          }
+        ]
+      },
+      {
+        "n": 7,
+        "t": "Réseaux et sécurité",
+        "q": "Quel sujet vous intéresse ?",
+        "choix": [
+          {
+            "t": "Dépanner des ordinateurs",
+            "ids": [
+              "helpdesk-it"
+            ]
+          },
+          {
+            "t": "Les réseaux et les serveurs",
+            "ids": [
+              "reseaux-cisco-ccna",
+              "linux"
+            ]
+          },
+          {
+            "t": "La cybersécurité",
+            "ids": [
+              "cybersecurity-ethical-hacking",
+              "linux"
+            ]
+          },
+          {
+            "t": "Organiser un service informatique",
+            "ids": [
+              "itil-4-foundation",
+              "servicenow-administration",
+              "servicenow-developpeur"
+            ]
+          }
+        ]
+      },
+      {
+        "n": 8,
+        "t": "Robots et cartes",
+        "q": "Quel projet vous tente ?",
+        "choix": [
+          {
+            "t": "Mes premiers montages",
+            "ids": [
+              "arduino-initiation"
+            ]
+          },
+          {
+            "t": "Programmer un robot",
+            "ids": [
+              "robotique-systemes-embarques",
+              "arduino-initiation"
+            ]
+          }
+        ]
+      }
+    ],
+    "envies": [
+      {
+        "t": "Dessiner, filmer, inventer",
+        "n": 3
+      },
+      {
+        "t": "Parler avec les gens",
+        "n": 2
+      },
+      {
+        "t": "Vendre et convaincre",
+        "n": 4
+      },
+      {
+        "t": "Construire et comprendre",
+        "n": 5
+      },
+      {
+        "t": "Réparer et protéger",
+        "n": 7
+      },
+      {
+        "t": "Organiser et compter",
+        "n": 1
+      },
+      {
+        "t": "Comprendre les chiffres",
+        "n": 6
+      },
+      {
+        "t": "Fabriquer et bricoler",
+        "n": 8
+      }
+    ],
+    "message": "Bonjour, le site me propose la formation : {nom}. Je souhaite des informations."
+  },
+  "certifications": {
+    "champs": {
+      "verification": "Informations vérifiées le {date}. Consultez le site officiel avant de vous inscrire à l’examen.",
+      "verification_partielle": "Informations relevées le {date}. Les prérequis sont à relire sur le site officiel avant de vous inscrire à l’examen."
+    },
+    "modifie": "L’organisme a annoncé une évolution de cet examen. Le centre vous confirme la version préparée.",
+    "message": "Bonjour, je souhaite des informations sur la préparation à la certification : {nom}."
+  },
+  "langues": {
+    "message": "Bonjour, je souhaite des informations sur vos cours de langues.",
+    "message_langue": "Bonjour, je souhaite des informations sur le cours de langue : {langue}."
+  },
+  "kids": {
+    "message": "Bonjour, je souhaite des informations sur le Kids Club."
+  },
+  "mentions": {
+    "_note": "Each mark À CONFIRMER is a piece of information that only the company can give. Keep the marks visible until the owner answers.",
+    "h1": "Mentions légales",
+    "intro": "Qui édite ce site, qui l’héberge, et d’où viennent ses images.",
+    "sections": [
+      {
+        "h2": "Éditeur du site",
+        "paragraphs": [
+          "Ce site est édité par IT Open Academy, centre de formation et de préparation aux certifications, à Tanger.",
+          "Raison sociale : [À CONFIRMER]",
+          "Forme juridique : [À CONFIRMER]",
+          "ICE : [À CONFIRMER]",
+          "Registre du commerce : [À CONFIRMER]",
+          "Siège social : [À CONFIRMER]",
+          "Adresse du centre : Immeuble Atento Mabrouk, 23, rue Carnot, 9e étage, unité 1, Tanger.",
+          "Téléphone : +212 531 082 801. WhatsApp : +212 708 081 543. E-mail : ioacademy22@gmail.com."
+        ]
+      },
+      {
+        "h2": "Directeur de la publication",
+        "paragraphs": [
+          "Directeur de la publication : [À CONFIRMER]"
+        ]
+      },
+      {
+        "h2": "Autorisation d’exercer",
+        "paragraphs": [
+          "Autorisation d’exercer : [À CONFIRMER]"
+        ]
+      },
+      {
+        "h2": "Hébergement",
+        "paragraphs": [
+          "Hébergeur du site (nom, adresse, contact) : [À CONFIRMER]"
+        ]
+      },
+      {
+        "h2": "Formations, attestations et certifications",
+        "paragraphs": [
+          "Les programmes et les durées affichés sur ce site sont indicatifs. Le centre vous confirme le programme, le planning et le prix avant toute inscription.",
+          "Chaque formation donne une attestation de formation IT Open Academy.",
+          "Certaines formations sont une préparation à la certification. L’examen se passe auprès de l’organisme officiel, qui délivre la certification.",
+          "Les marques et les noms de produits cités sur ce site appartiennent à leurs propriétaires. Ils sont cités pour décrire le contenu des formations."
+        ]
+      },
+      {
+        "h2": "Partenaire",
+        "paragraphs": [
+          "Partenaire : GT2S"
+        ]
+      },
+      {
+        "h2": "Images",
+        "paragraphs": [
+          "Les images du site ont deux origines : créées avec l’IA, ou prises par un photographe et publiées sur Unsplash.",
+          "Les photos Unsplash sont utilisées selon la licence Unsplash, qui permet un usage commercial. Les auteurs sont cités plus bas.",
+          "Ces images ne montrent ni le centre, ni ses élèves, ni ses formateurs, ni ses clients.",
+          "Les icônes viennent de Lucide (licence ISC) et les logos d’outils de Simple Icons (licence CC0). Les logos restent la propriété de leurs marques : ils montrent les outils utilisés en cours, pas un partenariat."
+        ]
+      },
+      {
+        "h2": "Réutiliser un contenu",
+        "paragraphs": [
+          "Vous souhaitez reprendre un texte, le logo ou une image de ce site ? Demandez-nous l’accord avant, par e-mail : ioacademy22@gmail.com."
+        ]
+      },
+      {
+        "h2": "Liens vers d’autres sites",
+        "paragraphs": [
+          "Ce site contient des liens vers WhatsApp, Instagram, Google Maps et les sites officiels des organismes de certification. Ils s’ouvrent dans un nouvel onglet.",
+          "Le contenu de ces sites ne dépend pas de nous."
+        ]
+      },
+      {
+        "h2": "Données personnelles",
+        "paragraphs": [
+          "Ce site ne mesure pas votre visite et n’enregistre aucun formulaire. Le détail est sur la page Confidentialité."
+        ]
+      }
+    ],
+    "lien_confidentialite": "Lire la page Confidentialité",
+    "credits_h2": "Crédits des photos",
+    "credits_p": "Merci aux photographes. Chaque nom mène à la photo d’origine."
+  },
+  "confidentialite": {
+    "_note": "True only for this version of the site: no tracking, no analytics cookie, no stored form, no account, fonts hosted locally, no embedded map. The section about browser memory mentions the sound setting and the quiz answers: keep it in line with what is really stored, and remove what is not. Each mark À CONFIRMER must stay visible until the owner answers.",
+    "h1": "Confidentialité",
+    "intro": "Version courte : ce site ne vous suit pas. Voici le détail.",
+    "sections": [
+      {
+        "h2": "Ce que ce site ne fait pas",
+        "paragraphs": [
+          "Ce site n’a ni outil de mesure d’audience, ni publicité, ni compte à créer.",
+          "Il ne dépose aucun cookie de mesure d’audience ou de publicité."
+        ]
+      },
+      {
+        "h2": "Ce que vous remplissez sur le site",
+        "paragraphs": [
+          "Sur les pages Entreprises et Orientation, vos réponses servent seulement à préparer un message ou à proposer une formation. Elles restent dans votre navigateur : le site ne les enregistre pas et ne nous les envoie pas."
+        ]
+      },
+      {
+        "h2": "Quand vous nous écrivez sur WhatsApp",
+        "paragraphs": [
+          "Les boutons WhatsApp ouvrent WhatsApp avec un message déjà préparé. Rien ne part tout seul : vous relisez le message et vous l’envoyez vous-même.",
+          "Une fois le message envoyé, nous recevons votre numéro et votre texte, comme pour toute conversation. Nous nous en servons pour répondre à votre demande.",
+          "Autres usages de vos coordonnées par le centre : [À CONFIRMER]",
+          "WhatsApp applique alors sa propre politique de confidentialité, que vous trouvez dans l’application.",
+          "Durée de conservation des conversations par le centre : [À CONFIRMER]"
+        ]
+      },
+      {
+        "h2": "Téléphone, e-mail et Instagram",
+        "paragraphs": [
+          "Si vous nous appelez, si vous nous écrivez par e-mail ou sur Instagram, nous utilisons vos coordonnées pour vous répondre. Chacun de ces services applique sa propre politique de confidentialité.",
+          "Autres usages de vos coordonnées par le centre : [À CONFIRMER]"
+        ]
+      },
+      {
+        "h2": "Polices, images et carte",
+        "paragraphs": [
+          "Les polices de caractères et les images sont hébergées sur ce site. Aucune n’est chargée depuis un service extérieur.",
+          "Le lien « Ouvrir dans Google Maps » ouvre Google Maps dans un nouvel onglet. La carte n’est pas intégrée à nos pages : Google ne reçoit rien tant que vous ne cliquez pas."
+        ]
+      },
+      {
+        "h2": "Hébergement",
+        "paragraphs": [
+          "Comme tout hébergeur, celui de ce site peut enregistrer des données techniques de connexion, par exemple l’adresse IP, la date et la page demandée, pour faire fonctionner et protéger le service.",
+          "Hébergeur et durée de conservation de ces données : [À CONFIRMER]"
+        ]
+      },
+      {
+        "h2": "Vos droits",
+        "paragraphs": [
+          "Au Maroc, la loi 09-08 protège les personnes physiques à l’égard du traitement de leurs données à caractère personnel. Elle vous donne notamment un droit d’accès, de rectification et d’opposition.",
+          "Contact pour exercer ces droits : [À CONFIRMER]",
+          "Déclaration ou autorisation auprès de la CNDP (Commission nationale de contrôle de la protection des données à caractère personnel) : [À CONFIRMER]"
+        ]
+      },
+      {
+        "h2": "Si le site change",
+        "paragraphs": [
+          "Si nous ajoutons un jour un formulaire enregistré ou une mesure d’audience, cette page sera mise à jour avant.",
+          "Dernière mise à jour : [À CONFIRMER]"
+        ]
+      }
+    ]
+  },
+  "images": {
+    "groupe": "Un petit groupe en formation autour d’une table, ordinateurs ouverts, devant de grandes fenêtres donnant sur la ville.",
+    "reseau": "Deux personnes branchent un câble réseau jaune sur un commutateur d’exercice.",
+    "usine": "Une formatrice montre un faisceau de câbles à trois opérateurs, dans un atelier.",
+    "baie": "Vue sur la baie de Tanger depuis une fenêtre en hauteur, avec un verre de thé à la menthe et un carnet jaune.",
+    "bureautique": "Des mains tapent sur un ordinateur portable, à côté d’un tableau imprimé et d’un surligneur jaune.",
+    "appel": "Une personne de dos, casque-micro sur la tête, prend des notes pendant un appel, devant une fenêtre.",
+    "design": "Une main dessine sur une tablette graphique, à côté d’épreuves imprimées et d’un appareil photo.",
+    "colis": "Des mains ferment un colis avec un ruban jaune, près d’un téléphone qui filme un bol en céramique.",
+    "code": "Deux personnes regardent le même écran d’ordinateur ; l’une montre une ligne de code, l’autre tape au clavier.",
+    "graphique": "Une main pointe avec un stylo la barre jaune d’un graphique imprimé.",
+    "carte": "Des mains câblent une petite carte électronique sur une plaque d’essai, à côté d’un bras robotisé.",
+    "tournage": "Un téléphone sur trépied filme une assiette de pâtisseries, une main règle un petit projecteur.",
+    "armoire": "Des mains raccordent des fils dans une armoire électrique industrielle avec un tournevis jaune.",
+    "salle": "Un formateur devant un tableau blanc, face à des salariés en veste grise assis autour d’une table, dans une usine.",
+    "robotProgramme": "Un technicien de dos règle un bras robotisé avec un boîtier de commande, derrière une barrière.",
+    "robotRoues": "Des mains vissent une carte sur un petit robot à roues équipé d’un capteur.",
+    "reparationPc": "Des mains changent une barrette de mémoire dans un ordinateur ouvert, un tournevis jaune à côté.",
+    "cleSecurite": "Une main branche une clé de sécurité jaune sur un ordinateur portable, près d’un cadenas.",
+    "triTickets": "Une personne de dos, casque autour du cou, déplace une carte jaune parmi des cartes blanches collées au mur.",
+    "mesureQualite": "Des mains gantées mesurent une pièce en acier avec un pied à coulisse, devant une rangée de pièces identiques.",
+    "tangerPlace": "Une place de Tanger : palmiers, réverbères et façades blanches à arcades, sous un ciel bleu.",
+    "tangerNuit": "Tanger à la tombée de la nuit : les maisons éclairées, la route du bord de mer et le port.",
+    "phare": "Le phare du cap Spartel, près de Tanger, entouré de palmiers, sous un ciel nuageux.",
+    "graphiquesImprimes": "Une main montre des graphiques imprimés, à côté d’une calculatrice et d’un ordinateur portable.",
+    "casque": "Un casque avec micro posé à côté d’un ordinateur portable.",
+    "conversation": "Des personnes discutent autour d’une table, stylos en main, cahiers ouverts.",
+    "croquis": "Des croquis de pages web au stylo noir, devant un ordinateur portable.",
+    "montage": "Un écran de montage vidéo, avec des dizaines de clips de couleur sur plusieurs pistes.",
+    "tabletteGraphiques": "Une main tient un stylet au-dessus d’une tablette et de graphiques en couleur.",
+    "maquetteMobile": "Quatre écrans de téléphone dessinés au feutre sur une feuille, avec des notes.",
+    "codeTelephone": "Une main tient un téléphone dont l’écran affiche des lignes de code.",
+    "cables": "Des dizaines de câbles jaunes branchés sur un panneau de connexion.",
+    "soudure": "Des mains soudent un petit composant électronique avec un fer à souder.",
+    "brasRobot": "Un bras robotisé noir et gris travaille au centre d’une table blanche.",
+    "tableauElectrique": "Des mains gantées testent un tableau électrique avec deux pointes de mesure.",
+    "ligneRobots": "Des bras robotisés orange le long d’une ligne de production."
+  }
+}

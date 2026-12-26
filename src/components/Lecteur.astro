@@ -1,0 +1,220 @@
+---
+// Le logo « IO » devient un lecteur : la barre du « i » montre l'avancée, son point met en pause,
+// le « D » est la fenêtre photo. Chaque image sort du point et ouvre un domaine du catalogue.
+import { Picture } from 'astro:assets';
+import Icone from './Icone.astro';
+import { domaines } from '../lib/domaines.ts';
+import { formationsParPole } from '../lib/data.ts';
+import { photoPar } from '../lib/photos.ts';
+import { PAGES } from '../lib/liens.ts';
+
+const VUES = ['developpement-web-mobile', 'design-graphique-video', 'systemes-reseaux-cybersecurite', 'marketing-digital-e-commerce', 'data-intelligence-artificielle', 'robotique-systemes-embarques'];
+const vues = VUES.map((c) => {
+  const d = domaines('p').find((x) => x.cle === c);
+  if (!d) throw new Error(`Lecteur : domaine inconnu ${c}`);
+  return { d, n: formationsParPole('p', d.pole).length, p: photoPar(d.photo) };
+});
+// Où regarder dans chaque photo quand elle est recadrée.
+const CADRE: Record<string, string> = { code: '42% 50%', reseau: '48% 50%', design: '72% 50%', tournage: '30% 50%', tabletteGraphiques: '55% 50%', carte: '52% 50%' };
+---
+
+<div class="lecteur" data-lecteur>
+  <div class="tige" aria-hidden="true"><span></span></div>
+  <button type="button" class="point" aria-label="Mettre les images en pause">
+    <Icone nom="pause" taille={26} class="i-pause" />
+    <Icone nom="play" taille={26} class="i-lire" />
+  </button>
+  <div class="fenetre">
+    {
+      vues.map(({ d, p }, i) => {
+        const img = (
+          <Picture
+            src={p.src}
+            formats={['avif', 'webp']}
+            widths={[640, 960, 1200].filter((w) => w <= p.src.width)}
+            sizes="(min-width: 64rem) 760px, 110vw"
+            width={960}
+            alt={p.alt}
+            loading="eager"
+            fetchpriority={i === 0 ? 'high' : 'low'}
+            decoding={i === 0 ? 'sync' : 'async'}
+          />
+        );
+        return (
+          <div class="vue" data-vue data-actif={i === 0 ? '' : undefined} aria-hidden={i === 0 ? undefined : 'true'} style={`--cadre:${CADRE[d.photo]}`}>
+            {i === 0 ? img : <template>{img}</template>}
+          </div>
+        );
+      })
+    }
+  </div>
+  <div class="legendes">
+    {
+      vues.map(({ d, n }, i) => (
+        <a class="legende" data-legende href={`${PAGES.formations}?domaine=${d.cle}`} hidden={i !== 0}>
+          <span>
+            <b>{d.court}</b>
+            <small>{n} formations</small>
+          </span>
+          <Icone nom="fleche" taille={22} class="va" />
+        </a>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  import '../scripts/lecteur.ts';
+</script>
+
+<style>
+  .lecteur {
+    --h: clamp(20rem, min(41vw, 66dvh), 36rem);
+    --t: calc(var(--h) * 0.17);
+    display: grid;
+    grid-template-columns: var(--t) 1fr;
+    grid-template-rows: 1fr var(--t);
+    gap: calc(var(--t) * 0.22);
+    width: 100%;
+    height: var(--h);
+  }
+  .tige {
+    position: relative;
+    overflow: hidden;
+    background: #fbd9bf;
+    border-radius: 6px;
+  }
+  .tige span {
+    position: absolute;
+    inset: 0;
+    background: var(--orange);
+    transform-origin: 50% 100%;
+  }
+  :global(.js) .lecteur[data-marche] .tige span {
+    animation: monte 5.5s linear both;
+  }
+  .lecteur[data-pause] .tige span {
+    animation-play-state: paused !important;
+  }
+  @keyframes monte {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  .point {
+    display: grid;
+    place-items: center;
+    width: var(--t);
+    height: var(--t);
+    color: var(--blanc);
+    background: var(--nuit);
+    border-radius: 50%;
+    transition: background-color 0.2s;
+  }
+  .point:hover {
+    background: var(--nuit-2);
+  }
+  .point :global(.i-lire),
+  .lecteur[data-pause] .point :global(.i-pause) {
+    display: none;
+  }
+  .lecteur[data-pause] .point :global(.i-lire) {
+    display: block;
+  }
+  .fenetre {
+    position: relative;
+    grid-area: 1 / 2 / 3 / 3;
+    overflow: hidden;
+    background: var(--ligne);
+    border-radius: 6px calc(var(--h) / 2) calc(var(--h) / 2) 6px;
+    /* Safari : garde l'arrondi pendant l'animation. */
+    isolation: isolate;
+  }
+  .vue {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+  }
+  .vue :global(picture),
+  .vue :global(img) {
+    width: 100%;
+    height: 100%;
+  }
+  .vue :global(img) {
+    object-fit: cover;
+    object-position: var(--cadre, 50% 50%);
+  }
+  .vue[data-actif],
+  .vue[data-avant] {
+    visibility: visible;
+  }
+  .vue[data-actif] {
+    z-index: 1;
+  }
+  /* L'image neuve sort du point du « i », en bas à gauche. */
+  .lecteur[data-bouge] .vue[data-actif] {
+    animation: sort 1s var(--courbe) both;
+  }
+  .lecteur[data-bouge] .vue[data-actif] :global(img) {
+    animation: pose 1.4s var(--courbe) both;
+  }
+  @keyframes sort {
+    from {
+      clip-path: circle(0% at 0% 92%);
+    }
+    to {
+      clip-path: circle(150% at 0% 92%);
+    }
+  }
+  @keyframes pose {
+    from {
+      transform: scale(1.18);
+    }
+  }
+  .legendes {
+    z-index: 2;
+    grid-area: 2 / 2 / 3 / 3;
+    align-self: end;
+    justify-self: start;
+    margin: 0 0 -2px -2px;
+  }
+  .legende {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e4);
+    padding: var(--e3) var(--e5) var(--e3) var(--e4);
+    line-height: 1.25;
+    text-decoration: none;
+    background: var(--blanc);
+    border-radius: 0 999px 999px 0;
+  }
+  .legende b {
+    display: block;
+    font: 700 1.0625rem/1.25 var(--titre);
+  }
+  .legende small {
+    font-size: var(--t-petit);
+    color: var(--doux);
+  }
+  .legende:hover :global(.va) {
+    transform: translateX(4px);
+  }
+  .lecteur[data-bouge] .legende {
+    animation: glisse 0.5s 0.25s var(--courbe) both;
+  }
+  @keyframes glisse {
+    from {
+      opacity: 0;
+      transform: translateX(-16px);
+    }
+  }
+  @media (max-width: 63.99rem) {
+    .lecteur {
+      --h: clamp(15.5rem, 62vw, 27rem);
+      --t: max(2.875rem, calc(var(--h) * 0.17));
+    }
+    .legende b {
+      font-size: 1rem;
+    }
+  }
+</style>

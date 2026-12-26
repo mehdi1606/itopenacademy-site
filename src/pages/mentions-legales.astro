@@ -1,0 +1,43 @@
+---
+import Legal from '../components/Legal.astro';
+import { P } from '../lib/textes.ts';
+import { PAGES } from '../lib/liens.ts';
+import { PHOTOS_WEB } from '../lib/photos.ts';
+
+const L = P.mentions;
+---
+
+<Legal {...P.meta.mentions} h1={L.h1} intro={L.intro} sections={L.sections}>
+  <section id="credits">
+    <h2>{L.credits_h2}</h2>
+    <div class="pile">
+      <p>{L.credits_p}</p>
+      <ul class="credits">
+        {
+          PHOTOS_WEB.map((p) => (
+            <li>
+              {p.alt}{' '}
+              <a href={`https://unsplash.com/photos/${p.credit!.id}`} target="_blank" rel="noopener">
+                {p.credit!.auteur}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p><a class="lien" href={PAGES.confidentialite}>{L.lien_confidentialite}</a></p>
+    </div>
+  </section>
+</Legal>
+
+<style>
+  .credits li {
+    padding-block: var(--e3);
+    border-bottom: 1px solid var(--ligne);
+  }
+  .credits a {
+    display: inline-block;
+    padding-block: var(--e1);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+</style>

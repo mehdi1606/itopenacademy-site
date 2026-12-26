@@ -1,0 +1,81 @@
+---
+// Langues : seulement les faits confirmés (data/langues-kids.json).
+import Base from '../layouts/Base.astro';
+import Tete from '../components/Tete.astro';
+import ADemander from '../components/ADemander.astro';
+import Icone from '../components/Icone.astro';
+import { P } from '../lib/textes.ts';
+import { PAGES } from '../lib/liens.ts';
+import { fill, whatsappLink } from '../lib/format.ts';
+import { formation, languesKids } from '../lib/data.ts';
+
+const L = P.langues;
+const D = languesKids.langues;
+const relation = formation('relation-client-centres-appels');
+const miettes = [{ label: 'Accueil', href: PAGES.accueil }, { label: 'Langues' }];
+---
+
+<Base title={P.meta.langues.title} description={P.meta.langues.description} waMessage={L.message} {miettes}>
+  <Tete {miettes} titre="Anglais, espagnol, français" chapo="Des cours pour tous les niveaux, au centre, à Tanger." photo="conversation" />
+  <section class="boite langues" aria-label="Choisir une langue">
+    <ul>
+      {
+        D.items.map((x) => (
+          <li>
+            <a href={whatsappLink(fill(L.message_langue, { langue: x.nom }))} target="_blank" rel="noopener">
+              <h2>{x.nom}</h2>
+              <span>
+                Demander le programme <Icone nom="fleche" taille={20} class="va" />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+  <ADemander titre="À demander au centre" questions={D.a_demander}>
+    {
+      relation && (
+        <p>
+          <a class="lien" href={`${PAGES.formations}${relation.id}/`}>
+            Voir aussi : {relation.name} <Icone nom="fleche" taille={18} class="va" />
+          </a>
+        </p>
+      )
+    }
+  </ADemander>
+</Base>
+
+<style>
+  .langues {
+    padding-bottom: var(--section);
+  }
+  .langues ul {
+    border-top: 1px solid var(--ligne);
+  }
+  .langues a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e1) var(--e5);
+    min-height: 6.5rem;
+    padding-block: var(--e4);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ligne);
+  }
+  .langues span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e2);
+    font: 600 1rem/1.3 var(--titre);
+  }
+  .langues a:hover h2 {
+    text-decoration: underline;
+    text-decoration-color: var(--orange);
+    text-underline-offset: 0.2em;
+  }
+  .langues a:hover :global(.va) {
+    transform: translateX(4px);
+  }
+</style>

@@ -1,0 +1,117 @@
+---
+// Trois étapes reliées par une ligne qui se dessine : elle part du point et arrive à l'anneau, comme dans le logo.
+import Icone3D from './Icone3D.astro';
+import { T } from '../lib/textes.ts';
+const ICONES = ['message-circle', 'calendar', 'graduation-cap'];
+---
+
+<ol class="etapes">
+  {
+    T.etapes.map((e, i) => (
+      <li>
+        <span class="borne" aria-hidden="true" />
+        <Icone3D nom={ICONES[i]!} taille={96} auto />
+        <h3>
+          {i + 1}. {e.t}
+        </h3>
+        <p class="doux">{e.d}</p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .etapes {
+    --cote: 2.25rem;
+    position: relative;
+    display: grid;
+    gap: var(--e6);
+    view-timeline: --et block;
+  }
+  .etapes::before {
+    content: '';
+    position: absolute;
+    background: var(--orange);
+  }
+  li {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--e2);
+  }
+  .borne {
+    position: absolute;
+    width: var(--cote);
+    height: var(--cote);
+    background: var(--orange);
+    border: 9px solid var(--blanc);
+    border-radius: 50%;
+  }
+  li:last-child .borne {
+    background: var(--blanc);
+    border: 8px solid var(--orange);
+  }
+  @media (min-width: 64rem) {
+    .etapes {
+      grid-template-columns: repeat(3, 1fr);
+      padding-top: 4rem;
+    }
+    .etapes::before {
+      top: calc(var(--cote) / 2 - 2px);
+      left: 1rem;
+      width: calc((100% + var(--e6)) * 2 / 3);
+      height: 4px;
+      transform-origin: 0 50%;
+    }
+    .borne {
+      top: -4rem;
+      left: -0.5625rem;
+    }
+    li:last-child .borne {
+      left: 0;
+    }
+    li p {
+      max-width: 34ch;
+    }
+  }
+  @media (max-width: 63.99rem) {
+    .etapes {
+      padding-left: 3.25rem;
+    }
+    .etapes::before {
+      top: 1rem;
+      bottom: 4rem;
+      left: calc(var(--cote) / 2 - 2px);
+      width: 4px;
+      transform-origin: 50% 0;
+    }
+    .borne {
+      top: -0.1875rem;
+      left: -3.25rem;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .etapes::before {
+        animation: trace-x linear both;
+        animation-timeline: --et;
+        animation-range: entry 60% cover 50%;
+      }
+    }
+    @media (max-width: 63.99rem) and (prefers-reduced-motion: no-preference) {
+      .etapes::before {
+        animation-name: trace-y;
+      }
+    }
+  }
+  @keyframes trace-x {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes trace-y {
+    from {
+      transform: scaleY(0);
+    }
+  }
+</style>

@@ -1,0 +1,9 @@
+// robots.txt : tout est ouvert, et le plan du site est indiqué.
+import type { APIRoute } from 'astro';
+import { SITE_URL } from '../../site.config.mjs';
+
+export const GET: APIRoute = () =>
+  new Response(
+    `User-agent: *\nAllow: /\n\nSitemap: ${new URL('/sitemap-index.xml', SITE_URL).href}\n`,
+    { headers: { 'Content-Type': 'text/plain; charset=utf-8' } },
+  );

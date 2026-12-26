@@ -1,0 +1,490 @@
+---
+// Fiche d'une formation (75 pages), fabriquée depuis data/. Tout champ vide est caché.
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Tete from '../../components/Tete.astro';
+import Icone from '../../components/Icone.astro';
+import Icone3D from '../../components/Icone3D.astro';
+import IconeWhatsApp from '../../components/IconeWhatsApp.astro';
+import CarteFormation from '../../components/CarteFormation.astro';
+import type { Miette } from '../../lib/miettes.ts';
+import { P } from '../../lib/textes.ts';
+import { PAGES } from '../../lib/liens.ts';
+import { SITE } from '../../lib/site.ts';
+import { domaineDe, photoDe } from '../../lib/domaines.ts';
+import { fill, filled, whatsappLink } from '../../lib/format.ts';
+import { nombre, prixDe } from '../../lib/prix.ts';
+import { aUnLogo, iconeDe, LOGOS } from '../../lib/icones.ts';
+import {
+  certificationPublieeDe,
+  dureeLabel,
+  formation,
+  formationsParPole,
+  libelleCertification,
+  niveauViseDe,
+  parcoursDe,
+  resultatDe,
+  suivanteDe,
+  viseUnMetier,
+} from '../../lib/data.ts';
+
+export async function getStaticPaths() {
+  const fiches = await getCollection('formations');
+  return fiches.map((fiche) => ({ params: { id: fiche.id } }));
+}
+
+const f = formation(Astro.params.id);
+if (!f) throw new Error(`Formation inconnue : ${Astro.params.id}`);
+const equipe = f.pub === 'e';
+const L = P.fiche;
+const duree = dureeLabel(f);
+const prix = prixDe(f.id);
+const texte = (v: string | null | undefined) => (filled(v) ? v!.trim() : '');
+const niveau = texte(f.niv);
+const prerequis = texte(f.pre);
+const cible = texte(f.cible);
+const debouche = texte(f.deb);
+const programme = f.prog.filter(filled);
+const outils = f.outils.filter(filled);
+const resultat = equipe ? debouche : (resultatDe(f) ?? '');
+// « Après cette formation, vous savez… » : le titre du bloc le dit déjà.
+const sortie = resultat.replace(/^Après cette formation, vous savez /, 'Vous savez ');
+const certif = certificationPublieeDe(f);
+const libelle = libelleCertification(f);
+const vise = f.cert && !certif ? niveauViseDe(f) : undefined;
+const message = fill(equipe ? L.message_entreprise : L.message_particulier, { nom: f.name });
+const wa = whatsappLink(message);
+const domaine = domaineDe(f);
+const suivante = suivanteDe(f);
+const voisines = [
+  ...(suivante ? [suivante] : []),
+  ...formationsParPole(f.pub, f.pole).filter((x) => x.id !== f.id && x.id !== suivante?.id),
+].slice(0, 3);
+const dans = parcoursDe(f);
+const retour = `${PAGES.formations}?${equipe ? 'pour=entreprises&' : ''}domaine=${domaine.cle}`;
+
+const miettes: Miette[] = [
+  { label: 'Accueil', href: PAGES.accueil },
+  { label: 'Formations', href: PAGES.formations },
+  { label: f.name },
+];
+const modele = equipe ? P.meta.modeles.fiche_entreprise : P.meta.modeles.fiche_particulier;
+const long = fill(modele.title, { nom: f.name });
+const title = long.length <= 60 ? long : fill(modele.title_court, { nom: f.name });
+const description = fill(modele.description, { nom: f.name, pole: f.pole, duree });
+
+// Données structurées : seulement ce qui est vrai. Ni prix, ni dates.
+const cours: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  name: f.name,
+  description: f.txt,
+  inLanguage: 'fr',
+  url: new URL(Astro.url.pathname, SITE.url).href,
+  provider: {
+    '@type': 'EducationalOrganization',
+    '@id': `${new URL('/', SITE.url).href}#organisation`,
+    name: SITE.nom,
+    url: new URL('/', SITE.url).href,
+  },
+};
+if (typeof f.h === 'number' && f.h > 0) cours.timeRequired = `PT${f.h}H`;
+if (niveau) cours.educationalLevel = niveau;
+if (prerequis) cours.coursePrerequisites = prerequis;
+
+const faits = [
+  { t: 'Durée', v: duree, i: 'clock' },
+  { t: 'Niveau', v: niveau, i: 'gauge' },
+  { t: 'Lieu', v: equipe ? 'Dans vos locaux ou au centre' : 'Au centre, à Tanger', i: 'map-pin' },
+  { t: 'Horaires', v: equipe ? 'À fixer avec vous' : 'Jour, soir, week-end', i: 'calendar' },
+].filter((x) => x.v);
+const bouton = equipe ? 'Demander un devis' : 'Demander cette formation';
+---
+
+<Base {title} {description} waMessage={message} {miettes} jsonLd={[cours]} sansAppel sansBarre>
+  <article>
+    <Tete {miettes} titre={f.name} chapo={f.txt} photo={photoDe(f)}>
+      <div class="rang repere"><Icone3D nom={iconeDe(f)} taille={88} auto /><a class="puce" href={retour}>{domaine.court}{equipe && ', pour les entreprises'}</a></div>
+    </Tete>
+
+    <div class="boite corps">
+      <aside class="fiche" aria-label="En bref">
+        {
+          prix && (
+            <p class="fiche__prix">
+              <small>À partir de</small>
+              {nombre(prix)} DH
+              <small>{P.site.prix.note}</small>
+            </p>
+          )
+        }
+        <dl>
+          {
+            faits.map((x) => (
+              <div>
+                <dt><Icone nom={x.i} taille={20} /> {x.t}</dt>
+                <dd>{x.v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <a class="bouton" href={wa} target="_blank" rel="noopener"><IconeWhatsApp /> {bouton}</a>
+        <p class="petit doux">WhatsApp s’ouvre avec un message prêt, que vous relisez avant l’envoi.</p>
+      </aside>
+
+      <div class="contenu">
+        <section class="io" aria-label="Du départ à l’arrivée">
+          <div>
+            <h2>{equipe ? 'Pour qui' : 'Au départ'}</h2>
+            <p>{equipe ? cible : /^aucun\.?$/i.test(prerequis) || !prerequis ? 'Aucun prérequis.' : prerequis}</p>
+            {!equipe && cible && <p>{cible}</p>}
+          </div>
+          {
+            sortie && (
+              <div>
+                <h2>{equipe ? 'Résultat attendu' : 'À l’arrivée'}</h2>
+                <p>{sortie}</p>
+              </div>
+            )
+          }
+        </section>
+
+        <section aria-labelledby="t-prog">
+          <h2 id="t-prog">Le programme</h2>
+          <ol class="prog">{programme.map((x) => <li>{x}</li>)}</ol>
+          <p class="petit doux">Programme et durée indicatifs, confirmés par le centre avant l’inscription.</p>
+        </section>
+
+        {
+          outils.length > 0 && (
+            <section aria-labelledby="t-outils">
+              <h2 id="t-outils">{equipe ? 'Outils et supports' : 'Les outils'}</h2>
+              <ul class="logos">
+                {outils.map((o) => (
+                  <li>
+                    {LOGOS[o] && (
+                      <svg width="32" height="32" viewBox="0 0 24 24" style={`color:${LOGOS[o]![1]}`} aria-hidden="true">
+                        <use href={`/logos/${LOGOS[o]![0]}.svg#l`} />
+                      </svg>
+                    )}
+                    {o}
+                  </li>
+                ))}
+              </ul>
+              {aUnLogo(outils) && <p class="petit doux">{P.site.logos_note}</p>}
+            </section>
+          )
+        }
+
+        {
+          !equipe && debouche && (
+            <section aria-labelledby="t-deb">
+              <h2 id="t-deb">{viseUnMetier(f) ? L.metiers_vises : L.debouche_general}</h2>
+              <p>{debouche}</p>
+              {viseUnMetier(f) && <p class="petit doux">{L.metiers_vises_note}</p>}
+            </section>
+          )
+        }
+
+        <section aria-labelledby="t-att">
+          <h2 id="t-att">{certif || vise ? 'Attestation et certification' : 'Attestation'}</h2>
+          <p>{L.attestation}</p>
+          {vise && <p>{fill(L.sans_organisme, { niveau: vise })}</p>}
+          {
+            certif && (
+              <div class="certif">
+                <p>
+                  <b>{libelle}</b>
+                </p>
+                <p>{L.certification_note}</p>
+                {certif.alerte && <p class="certif__alerte">{certif.alerte}</p>}
+                <a class="lien" href={`${PAGES.certifications}#${certif.id}`}>
+                  Voir cette certification <Icone nom="fleche" taille={18} class="va" />
+                </a>
+              </div>
+            )
+          }
+        </section>
+
+        {
+          dans.map((p) => (
+            <a class="dans" href={`${PAGES.parcours}${p.slug}/`}>
+              <Icone nom="route" taille={32} />
+              <span>
+                <small>Cette formation fait partie du parcours</small>
+                <b>
+                  {p.nom}, {p.total} h
+                </b>
+              </span>
+              <Icone nom="fleche" taille={22} class="va" />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </article>
+
+  <section class="section brume" aria-labelledby="t-suite">
+    <div class="boite">
+      <div class="tete">
+        <h2 id="t-suite">{suivante ? 'Pour continuer' : 'Dans le même domaine'}</h2>
+      </div>
+      <ul class="voisines">
+        {
+          voisines.map((x) => (
+            <li>
+              <CarteFormation f={x} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <div slot="barre" class="action">
+    <p>
+      {prix ? <Fragment><small>À partir de</small><b>{nombre(prix)} DH</b></Fragment> : <Fragment><small>Durée</small><b>{duree}</b></Fragment>}
+    </p>
+    <a class="bouton" href={wa} target="_blank" rel="noopener"><IconeWhatsApp /> {equipe ? 'Demander un devis' : 'Demander'}<span class="cache"> : {f.name}</span></a>
+  </div>
+</Base>
+
+<style>
+  .corps {
+    display: grid;
+    gap: var(--e7) var(--e8);
+    padding-bottom: var(--section);
+  }
+  .fiche {
+    display: grid;
+    gap: var(--e4);
+    align-self: start;
+    padding: var(--e5);
+    background: var(--brume);
+    border-radius: var(--r-grand);
+  }
+  .fiche__prix {
+    font: 800 2.25rem/1.1 var(--titre);
+    letter-spacing: -0.03em;
+  }
+  .fiche__prix small {
+    display: block;
+    font: 500 0.9375rem/1.45 var(--texte);
+    letter-spacing: 0;
+    color: var(--doux);
+  }
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--e4);
+    padding-block: var(--e3);
+    border-bottom: 1px solid var(--ligne);
+  }
+  dt {
+    display: inline-flex;
+    align-items: center;
+    align-self: start;
+    gap: var(--e2);
+    color: var(--doux);
+  }
+  dd {
+    font: 700 1rem/1.5 var(--titre);
+    text-align: right;
+  }
+  .contenu {
+    display: grid;
+    gap: clamp(2.5rem, 2rem + 2vw, 4rem);
+    min-width: 0;
+  }
+  .contenu section:not(.io) {
+    display: grid;
+    gap: var(--e4);
+  }
+  .contenu h2 {
+    font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2.125rem);
+  }
+
+  /* Du point à l'anneau : ce qu'il faut au départ, ce que l'on sait à l'arrivée. */
+  .io {
+    display: grid;
+    gap: var(--e6);
+  }
+  .io > div {
+    position: relative;
+    display: grid;
+    gap: var(--e2);
+    padding-left: 3.25rem;
+  }
+  .io > div::before {
+    content: '';
+    position: absolute;
+    top: 0.3125rem;
+    left: 0.375rem;
+    width: 1.375rem;
+    height: 1.375rem;
+    background: var(--nuit);
+    border-radius: 50%;
+  }
+  .io > div + div::before {
+    top: 0;
+    left: 0;
+    width: 2.125rem;
+    height: 2.125rem;
+    background: none;
+    border: 8px solid var(--orange);
+  }
+  .io > div:first-child:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 2.125rem;
+    bottom: calc(var(--e6) * -1 + 0.375rem);
+    left: 1rem;
+    width: 2px;
+    background: var(--ligne);
+  }
+  .io h2 {
+    font-size: 1.25rem;
+    line-height: 2rem;
+    letter-spacing: -0.01em;
+  }
+  .io > div + div p {
+    font: 600 var(--t-3) / 1.4 var(--titre);
+    letter-spacing: -0.01em;
+  }
+
+  .prog {
+    counter-reset: n;
+    border-top: 1px solid var(--ligne);
+  }
+  .prog li {
+    display: flex;
+    gap: var(--e5);
+    align-items: baseline;
+    padding-block: var(--e4);
+    font-weight: 500;
+    border-bottom: 1px solid var(--ligne);
+    counter-increment: n;
+  }
+  .prog li::before {
+    content: counter(n);
+    flex: none;
+    width: 1.5rem;
+    font: 800 1.25rem/1 var(--titre);
+    color: #c4560f;
+  }
+  .logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e3);
+  }
+  .logos li {
+    display: flex;
+    align-items: center;
+    gap: var(--e2);
+    min-height: 3rem;
+    padding: var(--e2) var(--e4);
+    font: 600 1rem/1.25 var(--titre);
+    border: 1px solid var(--ligne);
+    border-radius: var(--r);
+  }
+  .certif {
+    display: grid;
+    gap: var(--e3);
+    padding: var(--e5);
+    background: var(--peche);
+    border-radius: 14px;
+  }
+  .certif__alerte {
+    padding-top: var(--e3);
+    border-top: 1px solid #efc9a8;
+  }
+  .repere {
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+  .dans {
+    display: flex;
+    align-items: center;
+    gap: var(--e4);
+    padding: var(--e4) var(--e6) var(--e4) var(--e5);
+    color: var(--blanc);
+    text-decoration: none;
+    background: var(--nuit);
+    border-radius: 14px 999px 999px 14px;
+  }
+  .dans:hover {
+    background: var(--nuit-2);
+  }
+  .dans:hover :global(.va) {
+    transform: translateX(4px);
+  }
+  .dans :global(.va) {
+    margin-left: auto;
+  }
+  .dans small {
+    display: block;
+    font-size: 0.9375rem;
+    color: var(--doux-nuit);
+  }
+  .dans b {
+    font: 700 1.1875rem/1.3 var(--titre);
+  }
+  .voisines {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--e4);
+  }
+  .action {
+    display: none;
+  }
+  @media (min-width: 64rem) {
+    .corps {
+      grid-template-columns: 1fr 23rem;
+    }
+    .fiche {
+      position: sticky;
+      top: 6.5rem;
+      grid-column: 2;
+    }
+    .contenu {
+      grid-row: 1;
+    }
+  }
+  @media (max-width: 63.99rem) {
+    .fiche .bouton,
+    .fiche .petit {
+      display: none;
+    }
+    /* Prix et demande toujours sous le pouce. */
+    .action {
+      position: fixed;
+      z-index: 30;
+      inset: auto 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--e4);
+      height: calc(var(--barre) + env(safe-area-inset-bottom));
+      padding: 0 var(--marge) env(safe-area-inset-bottom);
+      background: var(--blanc);
+      border-top: 1px solid var(--ligne);
+      view-transition-name: barre;
+    }
+    .action small {
+      display: block;
+      font-size: 0.8125rem;
+      line-height: 1.3;
+      color: var(--doux);
+    }
+    .action b {
+      font: 800 1.1875rem/1.2 var(--titre);
+      white-space: nowrap;
+    }
+    .action .bouton {
+      min-height: 3rem;
+      padding-inline: var(--e4) var(--e5);
+      font-size: 0.9375rem;
+      gap: var(--e2);
+    }
+  }
+</style>

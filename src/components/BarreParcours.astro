@@ -1,0 +1,101 @@
+---
+// Un parcours dessiné à l'échelle : chaque morceau est une formation, sa longueur est sa durée.
+import { formation, type Parcours } from '../lib/data.ts';
+
+interface Props {
+  p: Parcours;
+  /** Heures représentées par toute la largeur. */
+  max: number;
+}
+const { p, max } = Astro.props;
+const court = (id: string) => (formation(id)?.name ?? '').split(' : ')[0]!;
+---
+
+<ol class="barre-p" style={`--l:${((p.total / max) * 100).toFixed(2)}%`}>
+  {
+    p.formations.map((x, i) => (
+      <li style={`flex-grow:${x.h};--i:${i}`}>
+        <span>{court(x.id)}</span>
+        <b>{x.h}&nbsp;h</b>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .barre-p {
+    display: flex;
+    gap: 4px;
+    width: var(--l);
+  }
+  li {
+    display: grid;
+    align-content: space-between;
+    flex-basis: 0;
+    min-width: 0;
+    height: 6.25rem;
+    padding: var(--e3);
+    font: 600 0.9375rem/1.2 var(--titre);
+    background: #cddaea;
+    border-radius: 6px;
+  }
+  li:nth-child(even) {
+    background: #dde6f1;
+  }
+  li:last-child {
+    background: var(--orange);
+    border-radius: 6px 999px 999px 6px;
+    padding-right: var(--e6);
+  }
+  span {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  b {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .barre-p {
+        view-timeline: --bp block;
+      }
+      li {
+        transform-origin: 0 50%;
+        animation: pousse linear both;
+        animation-timeline: --bp;
+        animation-range: entry calc(20% + var(--i) * 12%) cover calc(24% + var(--i) * 5%);
+      }
+    }
+  }
+  @keyframes pousse {
+    from {
+      opacity: 0;
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @media (max-width: 63.99rem) {
+    /* Téléphone : des barres empilées, une par formation, toujours à l'échelle. */
+    .barre-p {
+      flex-direction: column;
+      width: 100%;
+    }
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--e3);
+      flex: none;
+      height: auto;
+      min-height: 2.75rem;
+      padding: var(--e2) var(--e4);
+    }
+    li:last-child {
+      padding-right: var(--e5);
+    }
+  }
+</style>

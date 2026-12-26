@@ -1,0 +1,33 @@
+{
+  "_note": "Les heures ne sont jamais écrites ici : elles sont calculées depuis data/formations.json. `courtes` et `mini` : combinaisons proposées, à valider par le centre (A-CONFIRMER.md). `entreprises` : guide « Offres entreprises » du centre (brouillon du 23 décembre), j = jours, fois = nombre de groupes. Aucun prix, aucune date.",
+  "courtes": [
+    "itil-4-foundation",
+    "helpdesk-it",
+    "linux",
+    "meta-ads",
+    "word-excel-powerpoint",
+    "servicenow-administration",
+    "data-visualisation"
+  ],
+  "mini": [
+    { "id": "publications", "nom": "Des publications qui se lisent", "pour": "Vous créez les visuels et vous écrivez le texte qui va avec.", "formations": ["canva", "copywriting-script-video"], "accueil": true },
+    { "id": "visuel-ecran", "nom": "Du visuel à l’écran", "pour": "Vous passez de l’affiche simple à la maquette d’une application.", "formations": ["canva", "ui-ux-figma"] },
+    { "id": "video", "nom": "De l’idée à la vidéo", "pour": "Vous écrivez le script, puis vous montez les images.", "formations": ["copywriting-script-video", "montage-video"] },
+    { "id": "reseaux-sociaux", "nom": "Animer une page", "pour": "Vous préparez vos visuels et vous tenez votre calendrier de publication.", "formations": ["canva", "community-management"] },
+    { "id": "bases-techniques", "nom": "Les bases techniques", "pour": "Vous apprenez le terminal et le suivi des versions, avant le reste.", "formations": ["linux", "git-github"] },
+    { "id": "publicite", "nom": "Une publicité qui parle juste", "pour": "Vous trouvez les mots, puis vous réglez la campagne.", "formations": ["copywriting-script-video", "meta-ads"] },
+    { "id": "boutique", "nom": "Ouvrir sa boutique en ligne", "pour": "Vous construisez le site, puis vous ajoutez les produits et le panier.", "formations": ["wordpress", "woocommerce"], "accueil": true },
+    { "id": "excel-atelier", "nom": "Excel, du bureau à l’atelier", "pour": "Vous posez les bases, puis vous suivez une production.", "formations": ["word-excel-powerpoint", "excel-industrie"] },
+    { "id": "automatiser", "nom": "Automatiser ses tâches", "pour": "Vous apprenez à programmer, puis vous reliez vos outils entre eux.", "formations": ["python-debutants", "automatisation-n8n-make"] },
+    { "id": "robotique", "nom": "Premiers pas en robotique", "pour": "Vous câblez une carte électronique, puis vous apprenez les bases de la programmation.", "formations": ["arduino-initiation", "python-debutants"], "accueil": true },
+    { "id": "support", "nom": "Débuter au support informatique", "pour": "Vous dépannez un poste, et vous suivez chaque demande avec méthode.", "formations": ["helpdesk-it", "itil-4-foundation"], "accueil": true },
+    { "id": "clients", "nom": "Répondre, noter, suivre", "pour": "Vous prenez l’appel, puis vous gardez une trace dans le CRM.", "formations": ["relation-client-centres-appels", "crm-dynamics-hubspot"] }
+  ],
+  "entreprises": [
+    { "id": "demarrage-usine", "nom": "Démarrage d’usine", "pour": "Une nouvelle ligne ou une nouvelle équipe, à lancer dans l’ordre et en sécurité.", "formations": [{ "id": "e-5s", "j": 1 }, { "id": "e-hse", "j": 1 }, { "id": "e-chef-de-ligne", "j": 3 }] },
+    { "id": "base-maintenance", "nom": "Base maintenance", "pour": "Des techniciens qui doivent comprendre une panne, de l’armoire à l’automate.", "formations": [{ "id": "e-electricite-industrielle", "j": 3 }, { "id": "e-pneumatique", "j": 3 }, { "id": "e-automates-siemens", "j": 5 }, { "id": "e-hse", "j": 1 }] },
+    { "id": "qualite-automobile", "nom": "Qualité automobile", "pour": "Une équipe qualité qui prépare ses dossiers et traite ses défauts.", "formations": [{ "id": "e-resolution-problemes", "j": 2 }, { "id": "e-core-tools", "j": 5 }] },
+    { "id": "equipe-it-protegee", "nom": "Équipe IT protégée", "pour": "Une équipe informatique solide, et des collègues qui repèrent les pièges.", "formations": [{ "id": "e-reseaux-cisco-ccna", "j": 5 }, { "id": "e-sensibilisation-cybersecurite", "j": 1, "fois": 2 }] },
+    { "id": "bureau-plus-rapide", "nom": "Bureau plus rapide", "pour": "Des équipes administratives qui veulent moins ressaisir et mieux vérifier.", "formations": [{ "id": "e-chatgpt-copilot", "j": 1 }, { "id": "e-excel", "j": 2 }] }
+  ]
+}

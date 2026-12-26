@@ -1,0 +1,108 @@
+<!doctype html>
+<title>Scène des icônes 3D (outil de fabrication, jamais publié)</title>
+<script type="importmap">
+  { "imports": { "three": "/node_modules/three/build/three.module.js" } }
+</script>
+<script type="module">
+  import * as T from 'three';
+  import { SVGLoader } from '/node_modules/three/examples/jsm/loaders/SVGLoader.js';
+  import { RoomEnvironment } from '/node_modules/three/examples/jsm/environments/RoomEnvironment.js';
+
+  const N = 20; // images
+  const C = 176; // côté d'une image
+  const E = 0.8; // échelle du dessin 24 × 24
+  const R = 1.05; // rayon du trait
+  const r = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  r.setSize(C * 2, C * 2);
+  r.toneMapping = T.NeutralToneMapping;
+  const scene = new T.Scene();
+  scene.environment = new T.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.75;
+  const cam = new T.PerspectiveCamera(24, 1, 1, 200);
+  cam.position.set(0, 5, 78);
+  cam.lookAt(0, 0, 0);
+  const cle = new T.DirectionalLight('#ffffff', 2.4);
+  cle.position.set(-14, 22, 30);
+  scene.add(cle);
+  const mat = (color, roughness) => new T.MeshPhysicalMaterial({ color, roughness, clearcoat: 0.6, clearcoatRoughness: 0.25 });
+  const NUIT = mat('#152a4c', 0.4);
+  const ORANGE = mat('#f0741c', 0.32);
+  const CLAIR = mat('#fdeee2', 0.4);
+
+  // Le socle : le « D » du logo, plat à gauche et rond à droite.
+  const h = 13;
+  const d = new T.Shape();
+  d.moveTo(-12, -h + 2);
+  d.quadraticCurveTo(-12, -h, -10, -h);
+  d.lineTo(0, -h);
+  d.absarc(0, 0, h, -Math.PI / 2, Math.PI / 2);
+  d.lineTo(-10, h);
+  d.quadraticCurveTo(-12, h, -12, h - 2);
+  const socle = new T.Mesh(
+    new T.ExtrudeGeometry(d, { depth: 3.6, bevelSize: 0.7, bevelThickness: 0.7, bevelSegments: 5, curveSegments: 48 }),
+    NUIT,
+  );
+  socle.position.z = -4.3;
+
+  const P = (v) => new T.Vector3((v.x - 12) * E, (12 - v.y) * E, 0);
+
+  async function glyphe(nom) {
+    const svg = await (await fetch(`/src/assets/icones/lignes/${nom}.svg`)).text();
+    const g = new T.Group();
+    for (const p of new SVGLoader().parse(svg).paths) {
+      if (p.userData.node.classList.contains('lampe')) {
+        // L'accent plein de l'icône devient un bloc clair.
+        for (const forme of SVGLoader.createShapes(p)) {
+          const m = new T.Mesh(
+            new T.ExtrudeGeometry(forme, { depth: 2.4, bevelSize: 0.35, bevelThickness: 0.5, bevelSegments: 3, curveSegments: 24 }),
+            CLAIR,
+          );
+          m.scale.set(E, -E, 1);
+          m.position.set(-12 * E, 12 * E, -1);
+          g.add(m);
+        }
+        continue;
+      }
+      for (const s of p.subPaths) {
+        const pts = s.getPoints(14).map(P).filter((v, i, a) => !i || v.distanceTo(P0(a, i)) > 1e-3);
+        const boule = (v) => {
+          const m = new T.Mesh(new T.SphereGeometry(R, 20, 14), ORANGE);
+          m.position.copy(v);
+          g.add(m);
+        };
+        if (pts.length) boule(pts[0]);
+        for (let i = 1; i < pts.length; i++) {
+          const a = pts[i - 1];
+          const b = pts[i];
+          const m = new T.Mesh(new T.CylinderGeometry(R, R, a.distanceTo(b), 20, 1, true), ORANGE);
+          m.position.lerpVectors(a, b, 0.5);
+          m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), b.clone().sub(a).normalize());
+          g.add(m);
+          boule(b);
+        }
+      }
+    }
+    return g;
+  }
+  const P0 = (a, i) => a[i - 1];
+
+  window.filmer = async (nom) => {
+    const objet = new T.Group();
+    const g = await glyphe(nom);
+    objet.add(socle, g);
+    scene.add(objet);
+    const bande = Object.assign(document.createElement('canvas'), { width: C * N, height: C });
+    const x = bande.getContext('2d');
+    x.imageSmoothingQuality = 'high';
+    for (let i = 0; i < N; i++) {
+      const t = i / (N - 1);
+      const reste = Math.exp(-3.6 * t) * Math.cos(8 * t) * (1 - t * t * t);
+      objet.rotation.set(0.1 + 0.25 * reste, -0.5 + 1.75 * reste, 0);
+      g.position.set(0.6, 0, 1.6 + 6 * Math.sin(Math.PI * Math.min(1, t * 1.15)) * (1 - t));
+      r.render(scene, cam);
+      x.drawImage(r.domElement, i * C, 0, C, C);
+    }
+    scene.remove(objet);
+    return bande.toDataURL('image/png');
+  };
+</script>
